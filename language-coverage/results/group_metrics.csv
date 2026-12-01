@@ -1,0 +1,188 @@
+suite,group,GCR,GPV,missing
+language-specs,definitionKinds,0.3333,1.0,package library
+language-specs,dependencies,1.0,1.0,
+language-specs,declarations,0.5,0.7881,constant fixed parameter
+language-specs,classesAndTypes,0.7143,0.8891,alias forbid
+language-specs,builtinTypes,0.9,0.8837,Set
+language-specs,fourValuedBooleans,1.0,1.0,
+language-specs,userOperators,0.6,0.681,Category apply
+language-specs,arithmetic,0.5,1.0,/ mod ^
+language-specs,relational,0.8333,1.0,<>
+language-specs,logical,1.0,0.8833,
+language-specs,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+language-specs,clocksAndEvents,1.0,0.5643,
+language-specs,periods,0.7778,0.6153,trim duration
+language-specs,sets,0.6,0.6349,sum element
+language-specs,control,0.0,0.0,if then else when evaluate terminate par
+language-specs,builtinOpOnly,0.0,0.0,with master pre
+language-specs,subscripts,0.0,0.0,:
+spec-doc-examples,definitionKinds,0.6667,1.0,package
+spec-doc-examples,dependencies,0.5,1.0,flatten
+spec-doc-examples,declarations,0.6667,0.95,fixed parameter
+spec-doc-examples,classesAndTypes,0.5714,0.8643,extends alias forbid
+spec-doc-examples,builtinTypes,0.9,0.9831,Set
+spec-doc-examples,fourValuedBooleans,1.0,1.0,
+spec-doc-examples,userOperators,1.0,0.8933,
+spec-doc-examples,arithmetic,1.0,1.0,
+spec-doc-examples,relational,1.0,1.0,
+spec-doc-examples,logical,1.0,0.9906,
+spec-doc-examples,mathFunctions,1.0,1.0,
+spec-doc-examples,clocksAndEvents,1.0,0.84,
+spec-doc-examples,periods,0.8889,0.9044,trim
+spec-doc-examples,sets,0.8,1.0,sum
+spec-doc-examples,control,0.4286,1.0,when evaluate terminate par
+spec-doc-examples,builtinOpOnly,0.0,0.0,with master pre
+spec-doc-examples,subscripts,0.0,0.0,:
+libraries,definitionKinds,0.6667,1.0,package
+libraries,dependencies,0.5,1.0,flatten
+libraries,declarations,0.5,0.9872,constant fixed parameter
+libraries,classesAndTypes,0.4286,1.0,class extends alias forbid
+libraries,builtinTypes,0.8,1.0,Set Requirement
+libraries,fourValuedBooleans,1.0,1.0,
+libraries,userOperators,1.0,0.9505,
+libraries,arithmetic,0.3333,1.0,- / mod ^
+libraries,relational,1.0,1.0,
+libraries,logical,1.0,1.0,
+libraries,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+libraries,clocksAndEvents,0.8,1.0,at
+libraries,periods,0.6667,0.9933,proj trim duration
+libraries,sets,0.8,1.0,sum
+libraries,control,0.4286,1.0,when evaluate terminate par
+libraries,builtinOpOnly,0.0,0.0,with master pre
+libraries,subscripts,0.0,0.0,:
+library-loading,definitionKinds,0.6667,1.0,package
+library-loading,dependencies,1.0,1.0,
+library-loading,declarations,0.5,0.9896,constant fixed parameter
+library-loading,classesAndTypes,0.5714,1.0,type alias forbid
+library-loading,builtinTypes,0.7,1.0,Real Set Requirement
+library-loading,fourValuedBooleans,0.5,1.0,undecided undefined
+library-loading,userOperators,0.6,0.9743,Category apply
+library-loading,arithmetic,0.1667,1.0,+ - / mod ^
+library-loading,relational,0.3333,1.0,< > == <>
+library-loading,logical,0.6667,1.0,or
+library-loading,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+library-loading,clocksAndEvents,0.6,1.0,at time
+library-loading,periods,0.6667,0.9872,proj trim duration
+library-loading,sets,0.8,1.0,sum
+library-loading,control,0.0,0.0,if then else when evaluate terminate par
+library-loading,builtinOpOnly,0.0,0.0,with master pre
+library-loading,subscripts,0.0,0.0,:
+incomplete,definitionKinds,0.6667,1.0,package
+incomplete,dependencies,0.5,1.0,flatten
+incomplete,declarations,0.5,0.908,constant fixed parameter
+incomplete,classesAndTypes,0.1429,1.0,type partial extends alias forbid new
+incomplete,builtinTypes,0.2,0.9773,Integer String Clock Set Period Periods Event Requirement
+incomplete,fourValuedBooleans,0.25,1.0,false undecided undefined
+incomplete,userOperators,0.4,0.5,Category apply on
+incomplete,arithmetic,0.0,0.0,+ - * / mod ^
+incomplete,relational,0.0,0.0,< <= >= > == <>
+incomplete,logical,1.0,1.0,
+incomplete,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+incomplete,clocksAndEvents,0.0,0.0,tick card at filter time
+incomplete,periods,0.2222,0.0,start end proj trim duration integrate on
+incomplete,sets,0.2,1.0,sum element card .
+incomplete,control,0.0,0.0,if then else when evaluate terminate par
+incomplete,builtinOpOnly,0.0,0.0,with master pre
+incomplete,subscripts,0.0,0.0,:
+lifting,definitionKinds,0.3333,1.0,package library
+lifting,dependencies,0.0,0.0,union flatten
+lifting,declarations,0.3333,1.0,constant fixed parameter external
+lifting,classesAndTypes,0.1429,1.0,class type partial extends alias forbid
+lifting,builtinTypes,0.4,1.0,Integer Real String Set Periods Requirement
+lifting,fourValuedBooleans,0.5,1.0,undecided undefined
+lifting,userOperators,0.4,1.0,Template Category apply
+lifting,arithmetic,0.0,0.0,+ - * / mod ^
+lifting,relational,0.3333,1.0,<= >= == <>
+lifting,logical,1.0,1.0,
+lifting,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+lifting,clocksAndEvents,0.4,1.0,tick at filter
+lifting,periods,0.4444,1.0,start end proj trim duration
+lifting,sets,0.6,1.0,sum union
+lifting,control,0.4286,1.0,when evaluate terminate par
+lifting,builtinOpOnly,0.0,0.0,with master pre
+lifting,subscripts,0.0,0.0,:
+use-cases,definitionKinds,0.3333,1.0,package library
+use-cases,dependencies,0.0,0.0,union flatten
+use-cases,declarations,1.0,0.9422,
+use-cases,classesAndTypes,0.5714,0.8438,type alias forbid
+use-cases,builtinTypes,0.6,1.0,String Set Event Requirement
+use-cases,fourValuedBooleans,0.5,1.0,undecided undefined
+use-cases,userOperators,1.0,1.0,
+use-cases,arithmetic,0.5,0.5556,/ mod ^
+use-cases,relational,1.0,1.0,
+use-cases,logical,1.0,0.9889,
+use-cases,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+use-cases,clocksAndEvents,0.6,1.0,at time
+use-cases,periods,0.6667,1.0,proj trim duration
+use-cases,sets,0.4,0.95,sum element union
+use-cases,control,0.4286,1.0,when evaluate terminate par
+use-cases,builtinOpOnly,0.0,0.0,with master pre
+use-cases,subscripts,0.0,0.0,:
+modelica-library-examples,definitionKinds,0.3333,1.0,package library
+modelica-library-examples,dependencies,0.0,0.0,union flatten
+modelica-library-examples,declarations,0.5,0.9583,constant fixed parameter
+modelica-library-examples,classesAndTypes,0.1429,1.0,class type partial extends alias forbid
+modelica-library-examples,builtinTypes,0.6,1.0,String Set Event Requirement
+modelica-library-examples,fourValuedBooleans,0.5,1.0,undecided undefined
+modelica-library-examples,userOperators,1.0,1.0,
+modelica-library-examples,arithmetic,0.3333,1.0,- / mod ^
+modelica-library-examples,relational,1.0,1.0,
+modelica-library-examples,logical,0.6667,1.0,or
+modelica-library-examples,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+modelica-library-examples,clocksAndEvents,0.6,1.0,at time
+modelica-library-examples,periods,0.6667,1.0,proj trim duration
+modelica-library-examples,sets,0.2,1.0,sum element union .
+modelica-library-examples,control,0.0,0.0,if then else when evaluate terminate par
+modelica-library-examples,builtinOpOnly,0.0,0.0,with master pre
+modelica-library-examples,subscripts,0.0,0.0,:
+tutorial-and-examples,definitionKinds,0.3333,1.0,package library
+tutorial-and-examples,dependencies,1.0,0.5,
+tutorial-and-examples,declarations,0.5,0.838,constant fixed parameter
+tutorial-and-examples,classesAndTypes,0.4286,1.0,partial extends alias forbid
+tutorial-and-examples,builtinTypes,0.5,0.97,Integer Clock Set Period Event
+tutorial-and-examples,fourValuedBooleans,1.0,1.0,
+tutorial-and-examples,userOperators,0.2,1.0,Operator Category apply on
+tutorial-and-examples,arithmetic,0.1667,1.0,+ - / mod ^
+tutorial-and-examples,relational,0.6667,0.9167,== <>
+tutorial-and-examples,logical,0.6667,1.0,or
+tutorial-and-examples,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+tutorial-and-examples,clocksAndEvents,0.0,0.0,tick card at filter time
+tutorial-and-examples,periods,0.2222,1.0,start end proj trim duration integrate on
+tutorial-and-examples,sets,0.4,0.9762,sum element card
+tutorial-and-examples,control,0.0,0.0,if then else when evaluate terminate par
+tutorial-and-examples,builtinOpOnly,0.0,0.0,with master pre
+tutorial-and-examples,subscripts,0.0,0.0,:
+language-misc,definitionKinds,0.6667,1.0,package
+language-misc,dependencies,0.0,0.0,union flatten
+language-misc,declarations,0.3333,0.9286,constant fixed parameter external
+language-misc,classesAndTypes,0.4286,1.0,class extends alias forbid
+language-misc,builtinTypes,0.7,1.0,Set Event Requirement
+language-misc,fourValuedBooleans,0.5,1.0,undecided undefined
+language-misc,userOperators,0.6,1.0,Category apply
+language-misc,arithmetic,0.5,1.0,/ mod ^
+language-misc,relational,0.5,1.0,>= > <>
+language-misc,logical,1.0,1.0,
+language-misc,mathFunctions,0.0,0.0,cos acos sin asin exp log log10
+language-misc,clocksAndEvents,0.2,1.0,tick at filter time
+language-misc,periods,0.5556,1.0,start proj trim duration
+language-misc,sets,0.2,1.0,sum element union .
+language-misc,control,0.4286,1.0,when evaluate terminate par
+language-misc,builtinOpOnly,0.0,0.0,with master pre
+language-misc,subscripts,0.0,0.0,:
+ALL TESTS,definitionKinds,0.6667,1.0,package
+ALL TESTS,dependencies,1.0,1.0,
+ALL TESTS,declarations,1.0,0.971,
+ALL TESTS,classesAndTypes,0.7143,0.9053,alias forbid
+ALL TESTS,builtinTypes,0.9,0.976,Set
+ALL TESTS,fourValuedBooleans,1.0,1.0,
+ALL TESTS,userOperators,1.0,0.944,
+ALL TESTS,arithmetic,1.0,0.9836,
+ALL TESTS,relational,1.0,1.0,
+ALL TESTS,logical,1.0,0.9867,
+ALL TESTS,mathFunctions,1.0,1.0,
+ALL TESTS,clocksAndEvents,1.0,0.8315,
+ALL TESTS,periods,0.8889,0.9154,trim
+ALL TESTS,sets,0.8,0.9389,sum
+ALL TESTS,control,0.4286,1.0,when evaluate terminate par
+ALL TESTS,builtinOpOnly,0.0,0.0,with master pre
+ALL TESTS,subscripts,0.0,0.0,:

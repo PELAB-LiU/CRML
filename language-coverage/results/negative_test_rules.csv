@@ -1,0 +1,13 @@
+rule,syntax_error_tests
+var_def,15
+definition,14
+id,14
+class_def,3
+operator,3
+period_op,2
+exp,2
+<lexer>,2
+template,2
+builtin_type,2
+set_def,1
+sub_exp,1

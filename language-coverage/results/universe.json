@@ -1,0 +1,588 @@
+{
+  "keywords": [
+    "*",
+    "+",
+    "-",
+    ".",
+    "/",
+    ":",
+    "<",
+    "<=",
+    "<>",
+    "=",
+    "==",
+    ">",
+    ">=",
+    "Boolean",
+    "Category",
+    "Clock",
+    "Event",
+    "Integer",
+    "Operator",
+    "Period",
+    "Periods",
+    "Real",
+    "Requirement",
+    "Set",
+    "String",
+    "Template",
+    "[",
+    "]",
+    "^",
+    "acos",
+    "alias",
+    "and",
+    "apply",
+    "asin",
+    "at",
+    "card",
+    "class",
+    "constant",
+    "cos",
+    "duration",
+    "element",
+    "else",
+    "end",
+    "evaluate",
+    "exp",
+    "extends",
+    "external",
+    "false",
+    "filter",
+    "fixed",
+    "flatten",
+    "forbid",
+    "if",
+    "integrate",
+    "is",
+    "library",
+    "log",
+    "log10",
+    "master",
+    "mod",
+    "model",
+    "new",
+    "not",
+    "on",
+    "or",
+    "package",
+    "par",
+    "parameter",
+    "partial",
+    "pre",
+    "proj",
+    "sin",
+    "start",
+    "sum",
+    "terminate",
+    "then",
+    "tick",
+    "time",
+    "trim",
+    "true",
+    "type",
+    "undecided",
+    "undefined",
+    "union",
+    "when",
+    "with"
+  ],
+  "excluded_keywords": [
+    "(",
+    ")",
+    ",",
+    ";",
+    "{",
+    "}"
+  ],
+  "rules": [
+    "definition",
+    "dependency",
+    "definition_type",
+    "element_def",
+    "class_def",
+    "extension",
+    "uninstantiated_def",
+    "static_qualifier",
+    "category",
+    "category_pair",
+    "var_def",
+    "operator",
+    "template",
+    "template_parameter",
+    "class_params",
+    "operator_def",
+    "operator_parameter",
+    "operator_parameter_program",
+    "apply_category",
+    "type_def",
+    "class_var_def",
+    "var_qualifier",
+    "arg_list",
+    "crml_component_reference",
+    "type",
+    "builtin_type",
+    "structure_type",
+    "external_type",
+    "boolean_value",
+    "constant",
+    "time",
+    "set_def",
+    "empty_set",
+    "sub_exp",
+    "trim",
+    "sum",
+    "when_exp",
+    "integrate",
+    "duration",
+    "exp",
+    "iterator",
+    "if_exp",
+    "constructor",
+    "constructor_head",
+    "period_op",
+    "op",
+    "builtin_op",
+    "array_subscripts",
+    "subscript",
+    "id",
+    "user_keyword",
+    "comment",
+    "number",
+    "string"
+  ],
+  "achievable_rules": [
+    "definition",
+    "dependency",
+    "definition_type",
+    "element_def",
+    "class_def",
+    "extension",
+    "uninstantiated_def",
+    "static_qualifier",
+    "category",
+    "category_pair",
+    "var_def",
+    "operator",
+    "template",
+    "template_parameter",
+    "class_params",
+    "operator_def",
+    "operator_parameter",
+    "operator_parameter_program",
+    "apply_category",
+    "type_def",
+    "class_var_def",
+    "var_qualifier",
+    "arg_list",
+    "crml_component_reference",
+    "type",
+    "builtin_type",
+    "structure_type",
+    "boolean_value",
+    "constant",
+    "time",
+    "set_def",
+    "empty_set",
+    "sub_exp",
+    "trim",
+    "sum",
+    "when_exp",
+    "integrate",
+    "duration",
+    "exp",
+    "if_exp",
+    "constructor",
+    "constructor_head",
+    "period_op",
+    "op",
+    "builtin_op",
+    "array_subscripts",
+    "subscript",
+    "id",
+    "user_keyword",
+    "number",
+    "string"
+  ],
+  "dead_rules": {
+    "iterator": "every derivation needs a token the parser never receives (hidden channel or no lexer rule)",
+    "comment": "every derivation needs a token the parser never receives (hidden channel or no lexer rule)"
+  },
+  "unreachable_rules": {
+    "external_type": "not referenced (transitively) from the start rule 'definition'"
+  },
+  "exp_alternatives": [
+    {
+      "id": "sub_exp",
+      "form": "( e )"
+    },
+    {
+      "id": "constant",
+      "form": "literal / time"
+    },
+    {
+      "id": "sum",
+      "form": "sum(e, e, ...)"
+    },
+    {
+      "id": "trim",
+      "form": "trim e on e"
+    },
+    {
+      "id": "proj",
+      "form": "e proj (opt) e"
+    },
+    {
+      "id": "period_op",
+      "form": "[e, e] period literal"
+    },
+    {
+      "id": "element_of",
+      "form": "e.element"
+    },
+    {
+      "id": "postfix_start_end",
+      "form": "e start | e end"
+    },
+    {
+      "id": "constructor_with_value",
+      "form": "new T e"
+    },
+    {
+      "id": "constructor",
+      "form": "new T (args)?"
+    },
+    {
+      "id": "unary_sign_par",
+      "form": "- e | + e | par e"
+    },
+    {
+      "id": "unary_trig",
+      "form": "cos/acos/sin/asin e"
+    },
+    {
+      "id": "unary_exp_log_card",
+      "form": "exp/log/log10/card e"
+    },
+    {
+      "id": "unary_not_tick",
+      "form": "not e | tick e"
+    },
+    {
+      "id": "aggregator",
+      "form": "and/or/+/-/* e (set aggregation)"
+    },
+    {
+      "id": "power",
+      "form": "e ^ e"
+    },
+    {
+      "id": "multiplicative",
+      "form": "e * / mod e"
+    },
+    {
+      "id": "additive",
+      "form": "e + - e"
+    },
+    {
+      "id": "additive_dup",
+      "form": "e + - e (duplicate of additive)"
+    },
+    {
+      "id": "relational",
+      "form": "e < <= >= > == <> e"
+    },
+    {
+      "id": "logical",
+      "form": "e and/or e"
+    },
+    {
+      "id": "at",
+      "form": "e at e"
+    },
+    {
+      "id": "union",
+      "form": "e union e"
+    },
+    {
+      "id": "filter",
+      "form": "e filter e"
+    },
+    {
+      "id": "user_prefix",
+      "form": "'kw' e"
+    },
+    {
+      "id": "user_infix",
+      "form": "e 'kw' e"
+    },
+    {
+      "id": "user_postfix",
+      "form": "e 'kw'"
+    },
+    {
+      "id": "id",
+      "form": "identifier"
+    },
+    {
+      "id": "element_kw",
+      "form": "element"
+    },
+    {
+      "id": "terminate",
+      "form": "terminate"
+    },
+    {
+      "id": "when_exp",
+      "form": "when e then e"
+    },
+    {
+      "id": "integrate",
+      "form": "integrate e on e"
+    },
+    {
+      "id": "component_reference",
+      "form": "a.b[i]"
+    },
+    {
+      "id": "if_exp",
+      "form": "if e then e else e"
+    },
+    {
+      "id": "set_def",
+      "form": "{e, ...}"
+    },
+    {
+      "id": "evaluate",
+      "form": "evaluate e"
+    },
+    {
+      "id": "duration",
+      "form": "duration e on e"
+    }
+  ],
+  "exp_operator_pairs": [
+    "postfix_start_end(start)",
+    "postfix_start_end(end)",
+    "unary_sign_par(-)",
+    "unary_sign_par(+)",
+    "unary_sign_par(par)",
+    "unary_trig(cos)",
+    "unary_trig(acos)",
+    "unary_trig(sin)",
+    "unary_trig(asin)",
+    "unary_exp_log_card(exp)",
+    "unary_exp_log_card(log)",
+    "unary_exp_log_card(log10)",
+    "unary_exp_log_card(card)",
+    "unary_not_tick(not)",
+    "unary_not_tick(tick)",
+    "aggregator(and)",
+    "aggregator(or)",
+    "aggregator(+)",
+    "aggregator(-)",
+    "aggregator(*)",
+    "power(^)",
+    "multiplicative(*)",
+    "multiplicative(/)",
+    "multiplicative(mod)",
+    "additive(+)",
+    "additive(-)",
+    "additive_dup(+)",
+    "additive_dup(-)",
+    "relational(<)",
+    "relational(<=)",
+    "relational(>=)",
+    "relational(>)",
+    "relational(==)",
+    "relational(<>)",
+    "logical(and)",
+    "logical(or)",
+    "at(at)",
+    "union(union)",
+    "filter(filter)"
+  ],
+  "shadowed_pairs": {
+    "additive_dup(+)": "identical to the additive alternative (bop2), which comes first",
+    "additive_dup(-)": "identical to the additive alternative (bop2), which comes first",
+    "aggregator(+)": "'+ e' is taken by the unary alternative (uop1), which comes first",
+    "aggregator(-)": "'- e' is taken by the unary alternative (uop1), which comes first"
+  },
+  "other_alternatives": [
+    "dependency:SingleDependency",
+    "dependency:DependencySet",
+    "element_def:CommentElement",
+    "element_def:TemplateElement",
+    "element_def:ClassElement",
+    "element_def:UninstantiatedElement",
+    "element_def:TypeElement",
+    "element_def:OperatorElement",
+    "element_def:VaraibleElement",
+    "element_def:CategoryElement",
+    "template_parameter:TemplateParameter",
+    "template_parameter:TemplateKeyword",
+    "operator_def:NaturalOperatorDef",
+    "operator_def:ProgramOperatorDef",
+    "operator_parameter:OperatorParameter",
+    "operator_parameter:OperatorKeyword",
+    "class_var_def:var_def",
+    "class_var_def:alias",
+    "class_var_def:comment",
+    "class_var_def:forbid",
+    "class_var_def:uninstantiated_def",
+    "constant:boolean_value",
+    "constant:string",
+    "constant:number",
+    "constant:time",
+    "subscript::",
+    "subscript:exp",
+    "var_def:declaration_only",
+    "var_def:with_arg_list",
+    "var_def:is_exp",
+    "var_def:is_external",
+    "type:builtin",
+    "type:builtin_set",
+    "type:user",
+    "type:user_set",
+    "op:builtin_op",
+    "op:user_keyword",
+    "uninstantiated_def:typed",
+    "uninstantiated_def:structure_typed",
+    "class_def:plain",
+    "class_def:partial",
+    "class_def:with_extension",
+    "type_def:plain",
+    "type_def:partial",
+    "type_def:extends",
+    "type_def:with_body"
+  ],
+  "dead_alternatives": {
+    "element_def:CommentElement": "comment needs LINE_COMMENT, which the lexer puts on the hidden channel",
+    "class_var_def:comment": "comment needs LINE_COMMENT, which the lexer puts on the hidden channel"
+  },
+  "semantic_groups": {
+    "definitionKinds": [
+      "model",
+      "package",
+      "library"
+    ],
+    "dependencies": [
+      "union",
+      "flatten"
+    ],
+    "declarations": [
+      "is",
+      "constant",
+      "fixed",
+      "parameter",
+      "external",
+      "="
+    ],
+    "classesAndTypes": [
+      "class",
+      "type",
+      "partial",
+      "extends",
+      "alias",
+      "forbid",
+      "new"
+    ],
+    "builtinTypes": [
+      "Integer",
+      "Real",
+      "Boolean",
+      "String",
+      "Clock",
+      "Set",
+      "Period",
+      "Periods",
+      "Event",
+      "Requirement"
+    ],
+    "fourValuedBooleans": [
+      "true",
+      "false",
+      "undecided",
+      "undefined"
+    ],
+    "userOperators": [
+      "Operator",
+      "Template",
+      "Category",
+      "apply",
+      "on"
+    ],
+    "arithmetic": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "mod",
+      "^"
+    ],
+    "relational": [
+      "<",
+      "<=",
+      ">=",
+      ">",
+      "==",
+      "<>"
+    ],
+    "logical": [
+      "and",
+      "or",
+      "not"
+    ],
+    "mathFunctions": [
+      "cos",
+      "acos",
+      "sin",
+      "asin",
+      "exp",
+      "log",
+      "log10"
+    ],
+    "clocksAndEvents": [
+      "tick",
+      "card",
+      "at",
+      "filter",
+      "time"
+    ],
+    "periods": [
+      "[",
+      "]",
+      "start",
+      "end",
+      "proj",
+      "trim",
+      "duration",
+      "integrate",
+      "on"
+    ],
+    "sets": [
+      "sum",
+      "element",
+      "union",
+      "card",
+      "."
+    ],
+    "control": [
+      "if",
+      "then",
+      "else",
+      "when",
+      "evaluate",
+      "terminate",
+      "par"
+    ],
+    "builtinOpOnly": [
+      "with",
+      "master",
+      "pre"
+    ],
+    "subscripts": [
+      ":"
+    ]
+  }
+}

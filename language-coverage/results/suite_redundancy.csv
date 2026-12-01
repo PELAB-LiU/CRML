@@ -1,0 +1,10 @@
+suite,files,files_needed,features,redundant_share
+language-specs,162,24,155,0.8519
+spec-doc-examples,159,25,199,0.8428
+libraries,48,7,142,0.8542
+library-loading,71,7,117,0.9014
+incomplete,11,5,65,0.5455
+lifting,3,2,82,0.3333
+use-cases,7,4,155,0.4286
+modelica-library-examples,2,1,109,0.5
+ALL TESTS,463,24,215,0.9482

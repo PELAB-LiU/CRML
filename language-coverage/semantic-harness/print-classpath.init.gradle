@@ -1,0 +1,11 @@
+// Gradle init script: prints the runtime classpath of :compiler without touching the build.
+allprojects {
+    afterEvaluate { p ->
+        if (p.path == ':compiler') {
+            p.tasks.register('printCrmlRuntimeClasspath') {
+                dependsOn p.sourceSets.main.runtimeClasspath
+                doLast { println('CRML_CP=' + p.sourceSets.main.runtimeClasspath.asPath) }
+            }
+        }
+    }
+}
