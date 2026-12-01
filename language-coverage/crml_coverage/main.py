@@ -235,6 +235,50 @@ def main():
             neg.update({k: 1 for k in results[f.path].error_rules})
     write_csv("negative_test_rules.csv", [{"rule": r, "syntax_error_tests": n} for r, n in neg.most_common()])
 
+    # ---- paper 2.3.3: error types and Rule Priority Matrix -------------------
+    # Unexpected errors (in tests expected to parse) and intended ones
+    # (syntax-error tests), each as (rule, ANTLR error type) counts.
+    prio = []
+    for label, sel in [("unexpected (expected-valid / semantic-error tests)",
+                        lambda f: f.expected != "syntax-error"),
+                       ("intended (syntax-error tests)", lambda f: f.expected == "syntax-error")]:
+        c, files_per_rule = Counter(), defaultdict(set)
+        for f in tests:
+            if sel(f):
+                for (rule, etype), n in results[f.path].error_rule_types.items():
+                    c[(rule, etype)] += n
+                    files_per_rule[rule].add(f.path)
+        for (rule, etype), n in c.most_common():
+            prio.append({"errors": label, "rule": rule, "error_type": etype, "count": n,
+                         "files_with_error_in_rule": len(files_per_rule[rule])})
+    write_csv("rule_priority_matrix.csv", prio)
+
+    # ---- paper 2.2.1: keywords discovered per extractor ----------------------
+    extractor_rows = []
+    for name, sfiles in datasets:
+        if not sfiles:
+            continue
+        rx, lx, ps = Counter(), Counter(), Counter()
+        for f in sfiles:
+            r = results[f.path]
+            rx.update(r.kw_regex)
+            lx.update(r.kw_lexer)
+            if r.syntax_ok:
+                ps.update(r.kw_used)
+        tol = Counter()
+        for f in sfiles:
+            tol.update(results[f.path].kw_used)
+        n = len(u.keywords)
+        extractor_rows.append({
+            "suite": name, "files": len(sfiles),
+            "KCR_regex": round(sum(1 for k in u.keywords if rx[k]) / n, 4),
+            "KCR_lexer": round(sum(1 for k in u.keywords if lx[k]) / n, 4),
+            "KCR_error_tolerant_parser": round(sum(1 for k in u.keywords if tol[k]) / n, 4),
+            "KCR_bailout_parser": round(sum(1 for k in u.keywords if ps[k]) / n, 4),
+            "only_in_regex": " ".join(k for k in u.keywords if rx[k] and not lx[k]),
+        })
+    write_csv("keyword_extractors.csv", extractor_rows)
+
     # ---- parity of the Python (4.13.2) and Java (4.9.2) parsers -------------
     parity = Counter()
     mismatches = []

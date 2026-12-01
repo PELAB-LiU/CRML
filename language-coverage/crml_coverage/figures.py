@@ -326,7 +326,31 @@ def fig_keyword_tail():
     _save(fig, "fig11_keyword_tail.png")
 
 
+def fig_rule_priority():
+    d = pd.read_csv(os.path.join(RES, "rule_priority_matrix.csv"))
+    types = ["mismatched input", "extraneous input", "missing", "no viable alternative", "token recognition error"]
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"wspace": 0.55})
+    for ax, key, title in [(axes[0], "unexpected", "Unexpected: tests expected to parse"),
+                           (axes[1], "intended", "Intended: syntax-error tests")]:
+        sub = d[d.errors.str.startswith(key)]
+        piv = sub.pivot_table(index="rule", columns="error_type", values="count", aggfunc="sum", fill_value=0)
+        piv = piv.reindex(columns=types, fill_value=0)
+        piv = piv.loc[piv.sum(axis=1).sort_values(ascending=False).index][:12]
+        files = sub.groupby("rule")["files_with_error_in_rule"].max()
+        data = piv.to_numpy(float)
+        shown = np.log1p(data)
+        _annot_heatmap(ax, shown, lambda v: f"{int(round(np.expm1(v)))}", vmax=np.log1p(max(data.max(), 1)))
+        ax.set_xticks(range(len(types)), ["mismatched", "extraneous", "missing", "no viable\nalternative", "token\nrecognition"], fontsize=7.5)
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(len(piv)), [f"{r}  ({files.get(r, 0)} files)" for r in piv.index], fontsize=8)
+        ax.set_title(title, pad=34, fontsize=10)
+    fig.suptitle("Fig. 12  Rule Priority Matrix: ANTLR errors by innermost rule and error type",
+                 x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT, y=1.12)
+    _save(fig, "fig12_rule_priority_matrix.png")
+
+
 def main():
+    fig_rule_priority()
     fig_suite_metrics()
     fig_tiers()
     fig_groups()

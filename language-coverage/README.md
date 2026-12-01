@@ -4,7 +4,8 @@ Measures how much of the CRML language the test files exercise, per test and
 per suite, and whether the unmodified CRML tooling agrees with each test's
 expected outcome. The method ports the metrics of the SLE 2026 artifact
 *"How much does an LLM know about my programming language?"*
-(Zenodo 10.5281/zenodo.19862156) to CRML and adds alternative-level and
+(Delgado, Burgueño, Clarisó, SLE 2026, DOI 10.1145/3806383.3815518;
+artifact Zenodo 10.5281/zenodo.19862156) to CRML and adds alternative-level and
 semantic-validity measures.
 
 **Report:** [report/REPORT.md](report/REPORT.md)
@@ -46,4 +47,6 @@ Needs Java 11+, Python 3.10+, and network access to Maven Central the first time
 - `results/suite_metrics.csv`: per suite and validity tier (`all`, `expected-valid`, `syntactically-valid`, `semantically-valid`, `translated`)
 - `results/coverage_gaps.json`: features no test covers, and features covered only by rejected tests
 - `results/*_usage.csv`: feature × suite matrices (uses and number of files)
+- `results/keyword_extractors.csv`: KCR by extractor (regex / lexer / error-tolerant / bail-out parser, paper §2.2.1)
+- `results/rule_priority_matrix.csv`: ANTLR errors by rule and error type, unexpected vs intended (paper §2.3.3)
 - `results/semantic.jsonl`: raw output of the Java harness

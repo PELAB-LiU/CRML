@@ -7,16 +7,29 @@
 - **Breadth is good, but this is a syntactic measure.** Taken together, the 463 test files exercise **84 % of the CRML keywords, 86 % of the grammar rules that can be produced at all, 83 % of the alternatives of `exp` and 94 % of the operators in context** (Fig. 1). Measured only on tests that pass the CRML front end, this drops to **77 % of keywords, 65 % of rules and 59 % of the other rule alternatives**. Declarations with `parameter`/`fixed`, `type` definitions, `Category`, `Requirement` and program-style operators are covered only by tests the tooling rejects (Fig. 2).
 - **37 language features have no test at all.** These are `when … then`, `sum(…)`, `trim … on`, `evaluate`, `terminate`, the `element` keyword, `par`, `package`, `alias`, `forbid`, array subscripts `a[i]`, `type … extends`, `type … { … }`, class parameters `(x = e)`, the `type`/`class` qualifiers of `parameter` declarations, the `Set` type keyword, `with`/`master`/`pre`, and the aggregator `* e` (Figs. 3–6, Section 4.1).
 - **One in five tests that should be valid is not accepted.** Of the 405 tests expected to be valid, **73 (18 %) have syntax errors** and **12 (3 %) fail to build or link**. In most cases the test follows the CRML specification and the grammar has not caught up, so these are not broken tests (Section 4.3). The language-level parse tests do assert these files, but the build sets `ignoreFailures = true`. The DOM and compiler tests *skip* them (`Assumptions.assumeFalse(syntax errors)`), so their semantics are never checked.
-- **Negative testing is thin and unchecked.** There are 40 syntax-error tests and 18 semantic-error tests (13 % of the corpus). The syntax-error tests put their errors in only 11 grammar rules, mostly `var_def`, `definition` and `id`. **5 of the 18 semantic-error tests are accepted and translated** (wrong-type constructor arguments, a `Real` literal assigned to an `Integer`, an `Event` literal), and nothing in the test suite asserts the semantic-error label.
+- **Negative testing is thin and unchecked.** There are 40 syntax-error tests and 18 semantic-error tests (13 % of the corpus). The syntax-error tests put their errors in only 11 grammar rules, mostly `var_def`, `definition` and `id`. Unexpected syntax errors in tests that should parse outnumber them six to one (Fig. 12). **5 of the 18 semantic-error tests are accepted and translated** (wrong-type constructor arguments, a `Real` literal assigned to an `Integer`, an `Event` literal), and nothing in the test suite asserts the semantic-error label.
+- **Compared with the datasets in the paper.** The corpus's breadth matches the best of them (the paper's Table 3 has KCR 0.03–0.86 and RCR 0.12–1.00 for baseline datasets). Its validity does not: an expected-valid SVR of 0.82 is below every baseline dataset in the paper (0.94–1.00). For a test suite whose positive tests should all parse, this is the main weakness.
 - **There is a lot of redundancy.** A greedy selection of **24 of the 463 tests covers every feature the whole corpus covers** (Fig. 8). Only 9 tests cover a feature no other test covers. Most tests are small, focused unit tests (median 21–24 features each), which is good practice; but adding more tests of the same kind will not raise coverage.
 
 ## 1. Method
 
 ### 1.1 Guiding work and how it was reproduced
 
-The study applies the framework of *"How much does an LLM know about my programming language?"* (SLE 2026, DOI 10.1145/3806383.3815518). The ACM PDF could not be downloaded from this environment: `dl.acm.org` answers automated requests with HTTP 403. The official artifact on Zenodo (record 19862156, `measuring-llm-knowledge.zip`) **was** available. The metrics were ported from its source code (`core/analysis_lib.py`, `core/results_analysis.py`, `languages/ocl/visitors/SyntacticAnalisisVisitor.py`), not from the paper text. The definitions used here are therefore those of the artifact. Its notion of "dataset" becomes "test suite" here. No LLM is involved.
+The study applies the framework of *"How much does an LLM know about my programming language?"* (Delgado, Burgueño, Clarisó; SLE 2026, DOI 10.1145/3806383.3815518). The metrics were first ported from the official artifact (Zenodo record 19862156: `core/analysis_lib.py`, `core/results_analysis.py`, `languages/ocl/visitors/SyntacticAnalisisVisitor.py`). They were then checked against the paper: the definitions below are exactly its Equations 1–9 (Section 2.5). The paper's "dataset of code examples" becomes a test suite here, and its "baseline vs. LLM" comparison becomes a comparison between suites and validity tiers. No LLM is involved.
 
-| Metric | Definition (artifact) |
+The paper's framework has three parts, and all three are applied here:
+
+- **Keyword frequency bounds** from three extractors (§2.2.1). Regex gives the upper bound; it is not token-aware and also counts keywords in comments. The lexer counts tokens. The bail-out parser counts only keywords in error-free files, giving the lower bound.
+- **Error-tolerant syntactic analysis** (§2.2.2), the basis of all metrics below.
+- **Error analysis** (§2.3.3): ANTLR error types and the Rule Priority Matrix.
+
+The implementation differs from the paper in three places:
+
+- **SVR** follows the paper's definition (a file parses without any lexer or parser error). The artifact's code approximates this with "the bail-out parser found at least one keyword".
+- **Keyword groups** are built by hand from the CRML specification instead of being generated by GPT-4o-mini. The paper allows user-defined groups (§2.1), and the task excluded LLMs.
+- **Keyword universe.** As in the artifact's OCL setup, it includes operators and symbols but excludes pure delimiters.
+
+| Metric | Definition (paper §2.5) |
 |---|---|
 | **KCR** keyword coverage rate | keywords used at least once / keywords of the grammar |
 | **KPV** keyword parse validity | mean, over used keywords, of (occurrences in error-free rule nodes / all occurrences) |
@@ -29,6 +42,8 @@ The study applies the framework of *"How much does an LLM know about my programm
 An error-tolerant ANTLR parse is used, so files with syntax errors still contribute what the parser recovered. As in the artifact, a rule node counts as *correct* if no lexer or parser error falls in its token span.
 
 ### 1.2 CRML-specific extensions
+
+The paper treats each rule "as a single unit: we do not differentiate between internal rule alternatives" (§2.5.3). It names refining RCR and RPV to account for alternatives as future work (§6). For CRML this limitation matters, so it is addressed here.
 
 The universe of CRML features is derived from the **unmodified** `submodules/language/src/main/antlr/crml/language/grammar/crml.g4`:
 
@@ -101,6 +116,24 @@ What the data shows:
 - **Control constructs are at 0.43**: `when`, `evaluate`, `terminate` and `par` are never used.
 - **Subscripts and the `builtin_op`-only keywords (`with`, `master`, `pre`) are at 0.**
 - The **math functions are covered by the spec-doc examples alone**, one file per function. Each of `RealCosine`, `RealAcos`, `RealAsin`, `RealExp`, `RealLogarithm`, `RealBase10Logarithm` and `IntegerModulo` is the only test of its operator.
+
+### 2.1 Keyword extractors (paper §2.2.1)
+
+| Suite | Regex (upper) | Lexer | Error-tolerant parser | Bail-out parser (lower) |
+|---|---|---|---|---|
+| language specs | 0.67 | 0.63 | 0.58 | 0.50 |
+| spec-doc examples | 0.86 | 0.84 | 0.79 | 0.71 |
+| libraries | 0.73 | 0.58 | 0.59 | 0.55 |
+| library loading | 0.55 | 0.44 | 0.44 | 0.44 |
+| use cases | 0.69 | 0.59 | 0.56 | **0.14** |
+| **ALL TESTS** | **0.91** | **0.87** | **0.84** | **0.79** |
+
+The table shows KCR by extractor; the data is in `results/keyword_extractors.csv`.
+
+- **The gap between the error-tolerant and bail-out parser (0.84 vs 0.79 overall, 0.56 vs 0.14 for the use cases)** is coverage that exists only in files that do not parse. This is the same signal as Fig. 2, at keyword level.
+- **The regex-only keywords explain two "never tested" findings.** For the whole corpus they are `:`, `evaluate` and `when`.
+  - `evaluate` (54 times) and `when` (6 times) are written as *user-defined* operator keywords (`'evaluate'`, `'when'`) in the ETL/FORML libraries. About 20 further occurrences of `when` are in commented-out code (`//when …`).
+  - The built-in `evaluate e` and `when e then e` constructs therefore have **no live test**, and some tests for `when` appear to have been commented out.
 
 ## 3. Constructs and alternatives
 
@@ -199,6 +232,16 @@ The front end does no type checking. `CRMLValidator` has four rules: operator ke
 
 **Fig. 10** shows where the 40 syntax-error tests put their error (innermost rule spanning the error token). It is overwhelmingly `var_def`, `definition` and `id`, i.e. malformed declarations. Only 11 rules have a negative test. None targets operator precedence, period brackets `[a, b[`, `when`/`if` structure, user keywords, templates/operators beyond 2–3 files, or dependency headers.
 
+![Fig. 12](figures/fig12_rule_priority_matrix.png)
+
+**Fig. 12** is the paper's Rule Priority Matrix (§2.3.3), computed separately for *unexpected* errors (in tests that should parse) and *intended* errors (in syntax-error tests).
+
+- **Unexpected errors outnumber intended ones six to one** (478 vs 78 ANTLR errors).
+- **Both panels peak on the same three rules**, `id`, `var_def` and `definition`. These errors mostly come from spec constructs the grammar does not know (Section 4.3), which the parser reports as a stray identifier or a malformed declaration.
+- **The unexpected errors also reach rules the negative tests never target**: `exp` (12 files), `class_def`, `builtin_type`, `sub_exp`, `crml_component_reference` and `arg_list`.
+
+The ranking gives a fix order: making `var_def`/`id` accept the specification's declaration forms would recover the largest number of tests. The data is in `results/rule_priority_matrix.csv`.
+
 ![Fig. 11](figures/fig11_keyword_tail.png)
 
 **Fig. 11** shows the long tail: 14 keywords are never used and 12 more appear in only 1–2 files. For those 12, the tests do not separate different situations; a single example stands in for each construct.
@@ -229,7 +272,7 @@ As instructed, the CRML tooling was not modified. These issues surfaced during t
 - **The error-tolerant parse inflates coverage of broken files.** Recovered fragments count as "used", as in the paper. The validity tiers in Figs. 1 and 2 are there to bound this. The `error-free` tier applies the per-node check to keywords and rules; the alternative and operator features of those files are counted from the recovered tree.
 - **Labels are taken at face value.** `.correct`/no marker is treated as "should be valid". Some files are probably mislabelled (`class20`, `integer9`), and some valid-labelled files are intentionally incomplete (`incomplete/unfinished_call`).
 - **Groups and achievability are manual.** The semantic groups, the alternative catalogue and the shadowing list are hand-built from the grammar and the specification. They are encoded in `grammar.py`/`groups.py` and probed, but a different grouping would shift GCR.
-- **Paper text not read.** Only the artifact's code was available, so wording or thresholds present only in the paper are not reflected.
+- **Inherited limitations of the framework.** As the paper notes (§4.4, §4.5), syntactic coverage is relative to the grammar's scope and leniency. CRML's grammar is lenient in places (user keywords accept almost anything), so formal coverage is easier to reach than semantic competence. The paper also counts *usage frequency* rather than single occurrences. Here most findings are "at least once" plus the number of files (Figs. 4–6, 11). Frequency thresholds, e.g. "at least 3 independent tests per construct", would be a stricter target.
 
 ## 7. Suggestions
 

@@ -1,0 +1,52 @@
+errors,rule,error_type,count,files_with_error_in_rule
+unexpected (expected-valid / semantic-error tests),var_def,mismatched input,84,36
+unexpected (expected-valid / semantic-error tests),id,mismatched input,81,56
+unexpected (expected-valid / semantic-error tests),id,extraneous input,53,56
+unexpected (expected-valid / semantic-error tests),id,no viable alternative,47,56
+unexpected (expected-valid / semantic-error tests),var_def,missing,33,36
+unexpected (expected-valid / semantic-error tests),definition,mismatched input,27,31
+unexpected (expected-valid / semantic-error tests),var_def,extraneous input,26,36
+unexpected (expected-valid / semantic-error tests),definition,extraneous input,25,31
+unexpected (expected-valid / semantic-error tests),class_def,extraneous input,23,5
+unexpected (expected-valid / semantic-error tests),exp,extraneous input,20,12
+unexpected (expected-valid / semantic-error tests),exp,no viable alternative,9,12
+unexpected (expected-valid / semantic-error tests),builtin_type,missing,7,7
+unexpected (expected-valid / semantic-error tests),id,missing,6,56
+unexpected (expected-valid / semantic-error tests),sub_exp,mismatched input,6,6
+unexpected (expected-valid / semantic-error tests),builtin_type,mismatched input,6,7
+unexpected (expected-valid / semantic-error tests),exp,missing,5,12
+unexpected (expected-valid / semantic-error tests),operator,mismatched input,3,4
+unexpected (expected-valid / semantic-error tests),crml_component_reference,missing,3,2
+unexpected (expected-valid / semantic-error tests),class_def,mismatched input,2,5
+unexpected (expected-valid / semantic-error tests),set_def,mismatched input,2,2
+unexpected (expected-valid / semantic-error tests),<lexer>,token recognition error,2,1
+unexpected (expected-valid / semantic-error tests),var_def,no viable alternative,2,36
+unexpected (expected-valid / semantic-error tests),arg_list,missing,1,2
+unexpected (expected-valid / semantic-error tests),set_def,extraneous input,1,2
+unexpected (expected-valid / semantic-error tests),type_def,mismatched input,1,1
+unexpected (expected-valid / semantic-error tests),operator,extraneous input,1,4
+unexpected (expected-valid / semantic-error tests),category,mismatched input,1,1
+unexpected (expected-valid / semantic-error tests),arg_list,mismatched input,1,2
+intended (syntax-error tests),id,mismatched input,12,14
+intended (syntax-error tests),definition,extraneous input,11,14
+intended (syntax-error tests),var_def,extraneous input,6,15
+intended (syntax-error tests),id,missing,6,14
+intended (syntax-error tests),var_def,missing,5,15
+intended (syntax-error tests),var_def,mismatched input,5,15
+intended (syntax-error tests),id,no viable alternative,5,14
+intended (syntax-error tests),definition,mismatched input,4,14
+intended (syntax-error tests),template,extraneous input,4,2
+intended (syntax-error tests),operator,mismatched input,3,3
+intended (syntax-error tests),class_def,mismatched input,2,3
+intended (syntax-error tests),period_op,no viable alternative,2,2
+intended (syntax-error tests),<lexer>,token recognition error,2,2
+intended (syntax-error tests),builtin_type,missing,2,2
+intended (syntax-error tests),class_def,extraneous input,1,3
+intended (syntax-error tests),set_def,extraneous input,1,1
+intended (syntax-error tests),set_def,mismatched input,1,1
+intended (syntax-error tests),exp,mismatched input,1,2
+intended (syntax-error tests),var_def,no viable alternative,1,15
+intended (syntax-error tests),exp,extraneous input,1,2
+intended (syntax-error tests),sub_exp,mismatched input,1,1
+intended (syntax-error tests),id,extraneous input,1,14
+intended (syntax-error tests),builtin_type,mismatched input,1,2

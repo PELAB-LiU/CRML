@@ -8,6 +8,7 @@ children of a rule node, each counted once. On top of that this module
 records the CRML-specific alternative and operator-in-context usage."""
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 
@@ -44,6 +45,9 @@ class FileResult:
     exp_pair_used: Counter = field(default_factory=Counter)
     other_alt_used: Counter = field(default_factory=Counter)
     error_rules: Counter = field(default_factory=Counter)   # innermost rule holding each error
+    error_rule_types: Counter = field(default_factory=Counter)  # (rule, ANTLR error type)
+    kw_regex: Counter = field(default_factory=Counter)      # paper 2.2.1: upper bound
+    kw_lexer: Counter = field(default_factory=Counter)      # paper 2.2.1: token-aware, bail-out on lexer error
     tree_depth: int = 0
     tree_size: int = 0
 
@@ -85,7 +89,32 @@ class Analyzer:
         self._walk(tree, parser, res)
         res.tree_depth, res.tree_size = self._depth_size(tree)
         self._attribute_errors(tree, parser, res)
+        self._extractors(code, res)
         return res
+
+    # -- paper 2.2.1: keyword frequency bounds ---------------------------------
+
+    _STRING = re.compile(r'"(?:\\.|[^"\\])*"')
+
+    def _extractors(self, code, res: FileResult):
+        """Regex (upper bound: no token awareness, comments included) and
+        lexer (tokens, bail-out: zero if the lexer reports an error). The
+        parser bound is kw_used of files without any error (bail-out)."""
+        stripped = self._STRING.sub(" ", code)
+        kws = sorted(self.keywords, key=len, reverse=True)
+        alpha = [k for k in kws if k[0].isalpha()]
+        sym = [k for k in kws if not k[0].isalpha()]
+        pattern = "|".join([r"(?<![A-Za-z0-9_])" + re.escape(k) + r"(?![A-Za-z0-9_])" for k in alpha]
+                           + [re.escape(k) for k in sym])
+        res.kw_regex.update(re.findall(pattern, stripped))
+        if any(e["stage"] == "lexer" for e in res.errors):
+            return
+        lexer = self.lexer_cls(InputStream(code))
+        lexer.removeErrorListeners()
+        for tok in lexer.getAllTokens():
+            kw = self.literal_of_type.get(tok.type)
+            if kw is not None and kw in self.keywords:
+                res.kw_lexer[kw] += 1
 
     # -- traversal ---------------------------------------------------------
 
@@ -154,8 +183,10 @@ class Analyzer:
         constructs the negative (syntax-error) tests exercise."""
         for err in res.errors:
             ti = err["token_index"]
+            etype = antlr_error_type(err["msg"], err["stage"])
             if ti is None:
                 res.error_rules["<lexer>"] += 1
+                res.error_rule_types[("<lexer>", etype)] += 1
                 continue
             best, n = None, tree
             while n is not None:
@@ -167,7 +198,19 @@ class Analyzer:
                         nxt = c
                         break
                 n = nxt
-            res.error_rules[parser.ruleNames[best.getRuleIndex()]] += 1
+            rname = parser.ruleNames[best.getRuleIndex()]
+            res.error_rules[rname] += 1
+            res.error_rule_types[(rname, etype)] += 1
+
+
+def antlr_error_type(msg: str, stage: str) -> str:
+    """Generic ANTLR error type, as in the artifact's error analysis."""
+    if stage == "lexer":
+        return "token recognition error"
+    for t in ("extraneous input", "mismatched input", "no viable alternative", "missing"):
+        if msg.startswith(t):
+            return t
+    return "other"
 
 
 # -- alternative classification ---------------------------------------------

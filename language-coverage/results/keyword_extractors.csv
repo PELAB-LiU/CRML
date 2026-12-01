@@ -1,0 +1,12 @@
+suite,files,KCR_regex,KCR_lexer,KCR_error_tolerant_parser,KCR_bailout_parser,only_in_regex
+language-specs,162,0.6744,0.6279,0.5814,0.5,: fixed parameter with
+spec-doc-examples,159,0.8605,0.8372,0.7907,0.7093,evaluate when
+libraries,48,0.7326,0.5814,0.593,0.5465,- / : Requirement String alias at duration evaluate forbid partial type when
+library-loading,71,0.5465,0.4419,0.4419,0.4419,- / : > Category evaluate or type with
+incomplete,11,0.2558,0.1977,0.1977,0.1047,. / : on with
+lifting,3,0.3721,0.314,0.314,0.314,- / : evaluate with
+use-cases,7,0.686,0.593,0.5581,0.1395,/ : at duration evaluate library time when
+modelica-library-examples,2,0.6047,0.4535,0.4186,0.4186,- . / : at evaluate forbid library or time type when with
+tutorial-and-examples,13,0.6163,0.5,0.3372,0.2093,- / : <> duration end library then time with
+language-misc,3,0.5698,0.4186,0.4186,0.3953,. / <> > >= Category evaluate filter start tick time when with
+ALL TESTS,463,0.907,0.8721,0.8372,0.7907,: evaluate when
