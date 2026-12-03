@@ -23,7 +23,8 @@ val xtextVersion: String by rootProject.extra
 val slf4jVersion: String by rootProject.extra
 
 // The setup that runs VQL in the Xtext builder with the CRML metamodel
-// registered (src/vqlSetup, CrmlPatternLanguageSetup). Build time only: its
+// registered (src/vqlSetup, CrmlPatternLanguageSetup), the @Constraint
+// annotation known and the pure CRML methods listed. Build time only: its
 // classes go on the builder's classpath, never on a runtime classpath. Not a
 // source set: the Xtext plugin would give it a generate task of its own,
 // which would need the setup compiled to run.
@@ -65,6 +66,8 @@ dependencies {
     vqlSetupClasspath(project(":model")) { isTransitive = false }
 
     xtextLanguages(files(compileVqlSetup))
+    // Its service registrations: the @Constraint validator and the pure methods.
+    xtextLanguages(files("src/vqlSetup/resources"))
     xtextLanguages(project(":model")) { isTransitive = false }
     xtextLanguages("org.eclipse.viatra:viatra-query-runtime:$viatraVersion")
     xtextLanguages("org.eclipse.viatra:org.eclipse.viatra.query.patternlanguage.emf:$viatraVersion")
