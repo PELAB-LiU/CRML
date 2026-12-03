@@ -31,12 +31,21 @@ dependencies {
     // be regenerated here.
     implementation(project(":model"))
     implementation(project(":modelica"))
+    // Demo: incremental validation with VIATRA, see CrmlWeb.validate.
+    implementation(project(":viatra"))
     implementation("org.apache.commons:commons-lang3:3.20.0")
 
     // For the plug-in and substitution policy in crml.web.teavm, which TeaVM
     // loads while it compiles.
     compileOnly("org.teavm:teavm-core:0.16.0")
     compileOnly("org.teavm:teavm-extension-spi:0.16.0")
+}
+
+// The log4j 1.2 API, which VIATRA logs with, comes from the stand-in in
+// org.apache.log4j: SLF4J's log4j-over-slf4j bridge, which :viatra uses on
+// the JVM, goes through SLF4J's LoggerFactory, which TeaVM cannot compile.
+configurations.all {
+    exclude(group = "org.slf4j", module = "log4j-over-slf4j")
 }
 
 // The antlr plugin makes api extend antlr, which would put the whole tool,
@@ -53,7 +62,7 @@ sourceSets {
         java {
             srcDir("../language/src/main/java")
             srcDir("../compiler/src/main/java")
-            include("crml/web/**", "org/apache/logging/log4j/**", "org/teavm/classlib/**",
+            include("crml/web/**", "org/apache/logging/log4j/**", "org/apache/log4j/**", "org/teavm/classlib/**",
                     "org/eclipse/core/runtime/**", "org/osgi/framework/**", "org/openmodelica/crml/language/**",
                     "crml/language/grammar/**",
                     "org/openmodelica/crml/compiler/crmlcv2/**")

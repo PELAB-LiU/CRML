@@ -28,12 +28,16 @@ val log4jVersion      by extra("2.24.3")   // Log4j 2, the logging backend of Gr
 allprojects {
     repositories {
         mavenCentral()
-       /* maven {
-            url = uri("https://repo.eclipse.org/content/repositories/viatra2-releases/")
-        }
+        // VIATRA (used by :viatra, and through it by :web) is published on
+        // repo.eclipse.org only. Asked for VIATRA artifacts only, so that no
+        // other dependency can resolve from it.
         maven {
-            url = uri("https://repo.eclipse.org/content/groups/releases/")
-        }*/
+            name = "viatra"
+            url = uri("https://repo.eclipse.org/content/repositories/viatra2-releases/")
+            content {
+                includeGroup("org.eclipse.viatra")
+            }
+        }
     }
 }
 
