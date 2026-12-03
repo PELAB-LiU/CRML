@@ -1,6 +1,17 @@
 package org.openmodelica.crml.viatra.queries
 
 import "org.openmodelica.crml.model.metamodel"
+import java org.openmodelica.crml.model.base.TypeSupport
+
+// Each @Constraint pattern is a validation rule (see Constraint.java). The
+// rules mirror those of the batch validator in
+// org.openmodelica.crml.language.validation.rules, named in each section.
+// Where the batch rule reports one of two conflicting elements (the later),
+// these report both: the patterns do not see the order of a list.
+
+//////////////////////////////
+// NameConflicts (own members)
+//////////////////////////////
 
 /*
  * A member declared directly in a library or model: the members of
@@ -42,4 +53,207 @@ pattern nameConflict(root : Library, member : NamedEntity, other : NamedEntity, 
     member != other;
     NamedEntity.name(member, name);
     NamedEntity.name(other, name);
+}
+
+//////////////////////////////
+// UnnamedOperatorHasKeyword
+//////////////////////////////
+
+/*
+ * An operator without a name must have at least one keyword in its header,
+ * otherwise it can be called neither by name nor in mixfix syntax. Templates
+ * are always unnamed.
+ */
+@Constraint(
+    key = {operator},
+    severity = "error",
+    message = "An operator must have either a name or at least one keyword in its header, otherwise it cannot be called."
+)
+pattern unnamedOperatorWithoutKeyword(operator : CustomOperator) {
+    neg find named(operator);
+    neg find hasKeyword(operator);
+}
+
+pattern named(entity : NamedEntity) {
+    NamedEntity.name(entity, _);
+}
+
+pattern hasKeyword(operator : CustomOperator) {
+    CustomOperator.header(operator, keyword);
+    Keyword(keyword);
+}
+
+//////////////////////////////
+// PartialClassInstantiation
+//////////////////////////////
+
+/* A partial class cannot be instantiated, with any form of constructor. */
+@Constraint(
+    key = {constructor},
+    severity = "error",
+    message = "Class $cls.name$ is partial and cannot be instantiated."
+)
+pattern partialClassInstantiation(constructor : ConstructorValue, cls : Class) {
+    ConstructorValue.domain(constructor, reference);
+    UserTypereference.domain(reference, cls);
+    Class.partial(cls, true);
+}
+
+//////////////////////////////
+// ConstructorArguments (part)
+//////////////////////////////
+// Not here: that a constructor has a value or an argument list, not both,
+// which the parser cannot produce, and the warning for members left without
+// a value, which needs the variables a class inherits (getAllVariables).
+
+/* Only an object of a class is constructed with an argument list. */
+@Constraint(
+    key = {constructor},
+    severity = "error",
+    message = "Only an object of a class can be constructed with an argument list; $builtin$ is a built-in type."
+)
+pattern argumentsForBuiltinType(constructor : ConstructorValue, builtin : BuiltinType) {
+    ConstructorValue.bindings(constructor, _);
+    ConstructorValue.domain(constructor, reference);
+    BuiltinTypeReference.builtinType(reference, builtin);
+}
+
+/* Each member of the class is bound at most once by the argument list. */
+@Constraint(
+    key = {binding},
+    severity = "error",
+    message = "Member $member.name$ is bound more than once."
+)
+pattern memberBoundTwice(binding : Binding, member : Element) {
+    ConstructorValue.bindings(constructor, binding);
+    ConstructorValue.bindings(constructor, other);
+    binding != other;
+    Binding.element(binding, member);
+    Binding.element(other, member);
+}
+
+//////////////////////////////
+// TypeParameterNames
+//////////////////////////////
+
+/* The parameters of a type are SIUnit, userUnit, rate, offset and u. */
+@Constraint(
+    key = {parameter},
+    severity = "error",
+    message = "Type $type.name$ has no parameter $name$; the parameters are SIUnit, userUnit, rate, offset, u."
+)
+pattern unknownTypeParameter(parameter : TypeParameter, type : Type, name : java String) {
+    Type.parameters(type, parameter);
+    TypeParameter.name(parameter, name);
+    check(!TypeSupport.isParameter(name));
+}
+
+/* Each parameter of a type is given at most once. */
+@Constraint(
+    key = {parameter},
+    severity = "error",
+    message = "Parameter $name$ of type $type.name$ is given more than once."
+)
+pattern typeParameterGivenTwice(parameter : TypeParameter, type : Type, name : java String) {
+    Type.parameters(type, parameter);
+    Type.parameters(type, other);
+    parameter != other;
+    TypeParameter.name(parameter, name);
+    TypeParameter.name(other, name);
+    check(TypeSupport.isParameter(name));
+}
+
+//////////////////////////////
+// RateNotZero
+//////////////////////////////
+
+/* The rate of a type is not a literal zero: values are divided by it. */
+@Constraint(
+    key = {parameter},
+    severity = "error",
+    message = "The rate of a type cannot be zero."
+)
+pattern rateIsZero(parameter : TypeParameter) {
+    find rate(parameter, value);
+    IntegerConstant.value(value, 0);
+} or {
+    find rate(parameter, value);
+    RealConstant.value(value, number);
+    check(number == 0.0);
+}
+
+pattern rate(parameter : TypeParameter, value : Value) {
+    TypeParameter.name(parameter, name);
+    check(name == TypeSupport.RATE);
+    TypeParameter.value(parameter, value);
+}
+
+//////////////////////////////
+// PartialTypeAlias
+//////////////////////////////
+
+/* A partial type has no user unit, so no alias. */
+@Constraint(
+    key = {type},
+    severity = "error",
+    message = "Type $type.name$ is partial and cannot have an alias."
+)
+pattern partialTypeAlias(type : Type) {
+    Type.partial(type, true);
+    Type.alias(type, _);
+}
+
+//////////////////////////////
+// TypeParent
+//////////////////////////////
+
+/* A type is based on Quantity or on another type, not on a class. */
+@Constraint(
+    key = {type},
+    severity = "error",
+    message = "Type $type.name$ can only be based on Quantity or on another type, not on class $cls.name$."
+)
+pattern typeBasedOnClass(type : Type, cls : Class) {
+    Type.parent(type, cls);
+}
+
+/* Following the parents of a type never comes back to it. */
+@Constraint(
+    key = {type},
+    severity = "error",
+    message = "Type $type.name$ is based on itself."
+)
+pattern typeBasedOnItself(type : Type) {
+    find parentType+(type, type);
+}
+
+/* The parent of a type, if it is a type. */
+pattern parentType(type : Type, parent : Type) {
+    Type.parent(type, parent);
+}
+
+//////////////////////////////
+// RootTypeHasSIUnit
+//////////////////////////////
+
+/*
+ * A type gives an SIUnit, or a type it is based on does. Not checked for a
+ * type based on a class (typeBasedOnClass reports it).
+ */
+@Constraint(
+    key = {type},
+    severity = "error",
+    message = "Type $type.name$ has no SIUnit: neither it nor a type it is based on gives one."
+)
+pattern typeWithoutSIUnit(type : Type) {
+    neg find typeBasedOnClass(type, _);
+    neg find givesSIUnit(type);
+}
+
+/* The type, or a type it is based on, gives an SIUnit. */
+pattern givesSIUnit(type : Type) {
+    find parentType*(type, ancestor);
+    Type.parameters(ancestor, parameter);
+    TypeParameter.name(parameter, name);
+    check(name == TypeSupport.SI_UNIT);
 }
