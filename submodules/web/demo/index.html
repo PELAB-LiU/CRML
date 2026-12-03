@@ -43,6 +43,8 @@
   textarea { resize: none; }
   textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
   pre.error { color: var(--error); }
+  .stack { display: grid; grid-template-rows: 2fr 1fr; gap: 12px; min-height: 0; }
+  #violations.ok { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -71,20 +73,27 @@
     Boolean b3 is b1 and b2;
 };</textarea>
   </section>
-  <section>
-    <h2>Modelica</h2>
-    <pre id="out"></pre>
-  </section>
+  <div class="stack">
+    <section>
+      <h2>Modelica</h2>
+      <pre id="out"></pre>
+    </section>
+    <section>
+      <h2>VIATRA validation (incremental: one engine for the page, updated on each edit)</h2>
+      <pre id="violations"></pre>
+    </section>
+  </div>
 </main>
 <script type="module">
   const $ = (id) => document.getElementById(id);
   const translators = {};
 
-  // The translate function of each build, loaded the first time it is chosen.
+  // The exported functions (translate, validate) of each build, loaded the
+  // first time it is chosen.
   async function translator(target) {
     if (!translators[target]) {
       translators[target] = target === 'js'
-        ? import('./js/crml.js').then((m) => m.translate)
+        ? import('./js/crml.js')
         : loadWasm();
     }
     return translators[target];
@@ -101,7 +110,7 @@
       });
     }
     const { exports } = await TeaVM.wasmGC.load('./wasm-gc/crml.wasm');
-    return exports.translate;
+    return exports;
   }
 
   // The test models, from models.json, grouped by their directory.
@@ -149,14 +158,21 @@
     const ticket = ++pending;
     const target = $('target').value;
     try {
-      const translate = await translator(target);
+      const api = await translator(target);
       if (ticket !== pending) return;
       const start = performance.now();
-      const result = translate($('crml').value, $('within').value);
+      const result = api.translate($('crml').value, $('within').value);
       const ms = (performance.now() - start).toFixed(1);
       $('out').textContent = result;
       $('out').classList.toggle('error', result.startsWith('ERROR '));
-      $('status').textContent = `${target === 'js' ? 'crml.js' : 'crml.wasm'}: ${ms} ms`;
+      const vStart = performance.now();
+      const violations = api.validate($('crml').value);
+      const vMs = (performance.now() - vStart).toFixed(1);
+      const clean = violations.startsWith('(');
+      $('violations').textContent = clean ? 'No violations.\n' + violations : violations;
+      $('violations').classList.toggle('error', !clean);
+      $('violations').classList.toggle('ok', clean);
+      $('status').textContent = `${target === 'js' ? 'crml.js' : 'crml.wasm'}: translate ${ms} ms, validate ${vMs} ms`;
     } catch (e) {
       if (ticket !== pending) return;
       $('out').textContent = String(e);

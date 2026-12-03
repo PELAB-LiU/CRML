@@ -1,0 +1,45 @@
+package org.openmodelica.crml.viatra.queries
+
+import "org.openmodelica.crml.model.metamodel"
+
+/*
+ * A member declared directly in a library or model: the members of
+ * Library.getOwnedMembers() and Model.getOwnedMembers(). That operation sends
+ * no change notifications, so the incremental engine cannot follow it, and
+ * the pattern spells out the containment features it reads instead.
+ */
+pattern ownMember(root : Library, member : NamedEntity) {
+    Library.classes(root, member);
+} or {
+    Library.types(root, member);
+} or {
+    Library.operators(root, member);
+} or {
+    Model.variables(root, member);
+} or {
+    Model.objects(root, member);
+} or {
+    Model.sets(root, member);
+}
+
+/*
+ * Two different own members of a library or model with the same name. One
+ * violation per member that conflicts (the key), whatever the number of
+ * members it conflicts with. A subset of the NameConflicts rule of the batch
+ * validator: only own members, and only by name (not by operator signature).
+ *
+ * @Constraint is read by ViatraValidation, not by VIATRA's code generator,
+ * which only knows it in Eclipse; the build reports it as unknown.
+ */
+@Constraint(
+    key = {member},
+    severity = "error",
+    message = "$name$ is declared more than once in $root.name$"
+)
+pattern nameConflict(root : Library, member : NamedEntity, other : NamedEntity, name : java String) {
+    find ownMember(root, member);
+    find ownMember(root, other);
+    member != other;
+    NamedEntity.name(member, name);
+    NamedEntity.name(other, name);
+}

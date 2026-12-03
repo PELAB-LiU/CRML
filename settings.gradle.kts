@@ -17,7 +17,8 @@ include(
         "language",
         "compiler",
         "test-resources",
-        "web"
+        "web",
+        "viatra"
 )
 for (project in rootProject.children) {
     val projectName = project.name

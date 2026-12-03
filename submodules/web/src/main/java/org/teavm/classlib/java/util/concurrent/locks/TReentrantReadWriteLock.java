@@ -2,10 +2,10 @@ package org.teavm.classlib.java.util.concurrent.locks;
 
 /**
  * java.util.concurrent.locks.ReentrantReadWriteLock, which TeaVM does not
- * provide, for EMF's URI pool. The browser runs one thread, so there is
- * nothing to lock.
+ * provide, for EMF's URI pool and VIATRA's Rete network. The browser runs
+ * one thread, so there is nothing to lock.
  */
-public class TReentrantReadWriteLock {
+public class TReentrantReadWriteLock implements TReadWriteLock {
   private final ReadLock readLock = new ReadLock();
   private final WriteLock writeLock = new WriteLock();
 
