@@ -65,14 +65,14 @@ class ViatraValidationTest {
         CrmlWorkspace workspace = new CrmlWorkspace();
         ViatraValidation validation = new ViatraValidation(workspace.getResourceSet());
 
-        load(workspace, "model M is {\n  Boolean x is true;\n  Boolean x is false;\n  Boolean y is true;\n};");
+        load(workspace, validation, "model M is {\n  Boolean x is true;\n  Boolean x is false;\n  Boolean y is true;\n};");
         assertEquals(Arrays.asList("x is declared more than once in M", "x is declared more than once in M"),
             messages(validation));
 
-        load(workspace, "model M is {\n  Boolean x is true;\n  Boolean z is false;\n  Boolean y is true;\n};");
+        load(workspace, validation, "model M is {\n  Boolean x is true;\n  Boolean z is false;\n  Boolean y is true;\n};");
         assertEquals(Collections.emptyList(), messages(validation));
 
-        load(workspace, "model M is {\n  Boolean y is true;\n  Boolean z is false;\n  Boolean y is true;\n};");
+        load(workspace, validation, "model M is {\n  Boolean y is true;\n  Boolean z is false;\n  Boolean y is true;\n};");
         assertEquals(Arrays.asList("y is declared more than once in M", "y is declared more than once in M"),
             messages(validation));
         assertEquals(4, validation.appeared());
@@ -152,6 +152,7 @@ class ViatraValidationTest {
         ViatraValidation validation = new ViatraValidation(workspace.getResourceSet());
         CrmlResource resource = workspace.load(URI_M, text);
         workspace.resolve();
+        validation.refresh();
         // Linker errors are fine: new Real (x is 1) has one, x is not a member of Real.
         assertTrue(resource.getState() != CrmlResource.State.SYNTAX_ERRORS, resource.getErrors().toString());
 
@@ -181,9 +182,10 @@ class ViatraValidationTest {
         return messages;
     }
 
-    private static void load(CrmlWorkspace workspace, String text) {
+    private static void load(CrmlWorkspace workspace, ViatraValidation validation, String text) {
         workspace.load(URI_M, text);
         workspace.resolve();
+        validation.refresh();
     }
 
     private static List<String> messages(ViatraValidation validation) {

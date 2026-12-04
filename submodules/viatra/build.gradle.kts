@@ -63,6 +63,7 @@ dependencies {
     // guice-multibindings 3.0, whose classes clash with Xtext's newer Guice.
     vqlSetupClasspath("org.eclipse.viatra:org.eclipse.viatra.query.patternlanguage.emf:$viatraVersion")
     vqlSetupClasspath("org.eclipse.xtext:org.eclipse.xtext.xbase:$xtextVersion")
+    vqlSetupClasspath("org.eclipse.viatra:viatra-query-runtime:$viatraVersion")
     vqlSetupClasspath(project(":model")) { isTransitive = false }
 
     xtextLanguages(files(compileVqlSetup))

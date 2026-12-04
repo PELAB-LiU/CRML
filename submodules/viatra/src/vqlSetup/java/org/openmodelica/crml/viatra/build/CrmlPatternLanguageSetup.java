@@ -5,12 +5,14 @@ import java.util.Map;
 import java.util.ServiceLoader;
 
 import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.viatra.query.patternlanguage.emf.EMFPatternLanguageRuntimeModule;
 import org.eclipse.viatra.query.patternlanguage.emf.EMFPatternLanguageStandaloneSetup;
 import org.eclipse.viatra.query.patternlanguage.emf.annotations.IAnnotationValidatorLoader;
 import org.eclipse.viatra.query.patternlanguage.emf.annotations.IPatternAnnotationValidator;
 import org.eclipse.viatra.query.patternlanguage.emf.validation.whitelist.IPureElementProvider;
 import org.eclipse.viatra.query.patternlanguage.emf.validation.whitelist.IPureWhitelistExtensionProvider;
+import org.eclipse.viatra.query.runtime.base.comprehension.WellbehavingDerivedFeatureRegistry;
 import org.openmodelica.crml.model.metamodel.CRMLPackage;
 
 import com.google.inject.Guice;
@@ -28,6 +30,12 @@ import com.google.inject.Injector;
  * gives each EClass its Java class, from which the generated query code takes
  * the class names; no .ecore or .genmodel file is needed.
  *
+ * <p>The derived features that a notifier of org.openmodelica.crml.viatra.derived
+ * keeps notified are registered as well-behaving, so that VQL accepts them in
+ * path expressions: those of PropagatingNotifier, which both notifiers cover.
+ * VQL warns of any other derived feature in a pattern, as the incremental
+ * engine would not see its changes.
+ *
  * <p>VQL looks up annotation validators ({@link ConstraintAnnotationValidator})
  * and lists of pure methods ({@link CrmlPureElements}) with
  * {@link ServiceLoader}, in the class loader of the current thread. In the
@@ -37,9 +45,20 @@ import com.google.inject.Injector;
  */
 public class CrmlPatternLanguageSetup extends EMFPatternLanguageStandaloneSetup {
 
+    /** As PropagatingNotifier.FEATURES, which this build-time class cannot refer to. */
+    private static final EStructuralFeature[] WELL_BEHAVING = {
+        CRMLPackage.Literals.VALUE__INFERRED_TYPE,
+        CRMLPackage.Literals.VALUE__COLLECTION,
+        CRMLPackage.Literals.BINARY_OPERATOR__AGGREGATOR,
+        CRMLPackage.Literals.VARIABLE__DECLARED_TYPE,
+        CRMLPackage.Literals.TYPE_REFERENCE__VALUE_TYPE };
+
     @Override
     public Injector createInjectorAndDoEMFRegistration() {
         EPackage.Registry.INSTANCE.put(CRMLPackage.eNS_URI, CRMLPackage.eINSTANCE);
+        for (EStructuralFeature feature : WELL_BEHAVING) {
+            WellbehavingDerivedFeatureRegistry.registerWellbehavingDerivedFeature(feature);
+        }
         return super.createInjectorAndDoEMFRegistration();
     }
 

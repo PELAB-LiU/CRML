@@ -14,6 +14,8 @@ import org.eclipse.viatra.query.runtime.api.MatchUpdateAdapter;
 import org.eclipse.viatra.query.runtime.api.ViatraQueryMatcher;
 import org.eclipse.viatra.query.runtime.emf.EMFScope;
 import org.openmodelica.crml.model.metamodel.CRMLPackage;
+import org.openmodelica.crml.viatra.derived.DerivedFeatureNotifier;
+import org.openmodelica.crml.viatra.derived.RecomputingNotifier;
 import org.openmodelica.crml.viatra.queries.CrmlConstraints;
 
 /**
@@ -72,6 +74,8 @@ public final class ViatraValidation {
         return Constraint.of(CrmlConstraints.instance().getSpecifications());
     }
 
+    private final ResourceSet resourceSet;
+    private final DerivedFeatureNotifier notifier;
     private final AdvancedViatraQueryEngine engine;
     private final Map<Constraint, ViatraQueryMatcher<?>> matchers = new LinkedHashMap<>();
     /** By constraint and key: the number of matches of the violation. */
@@ -79,10 +83,23 @@ public final class ViatraValidation {
     private int appeared;
     private int disappeared;
 
+    /** Validation with the derived features notified on {@link #refresh()} ({@link RecomputingNotifier}). */
     public ViatraValidation(ResourceSet resourceSet) {
+        this(resourceSet, new RecomputingNotifier());
+    }
+
+    /**
+     * Validation with the derived features made well-behaving by
+     * {@code notifier}, which is installed on {@code resourceSet} here,
+     * before the engine: the resource set should still be empty.
+     */
+    public ViatraValidation(ResourceSet resourceSet, DerivedFeatureNotifier notifier) {
         // The generated queries look the metamodel up by its nsURI in the
         // package registry, where the package registers itself when first used.
         CRMLPackage.eINSTANCE.getNsURI();
+        this.resourceSet = resourceSet;
+        this.notifier = notifier;
+        notifier.install(resourceSet);
         engine = AdvancedViatraQueryEngine.createUnmanagedEngine(new EMFScope(resourceSet));
         for (Constraint constraint : constraints()) {
             ViatraQueryMatcher<? extends IPatternMatch> matcher = engine.getMatcher(constraint.getQuery());
@@ -109,6 +126,20 @@ public final class ViatraValidation {
         return matcher;
     }
 
+    /**
+     * Brings the constraints that use derived features up to date with the
+     * changes of the model since the last refresh; needed after each change
+     * with a {@link RecomputingNotifier}, a no-op with others.
+     */
+    public void refresh() {
+        notifier.refresh();
+    }
+
+    /** The notifier of the derived features. */
+    public DerivedFeatureNotifier getNotifier() {
+        return notifier;
+    }
+
     /** The current violations of all constraints. */
     public List<Violation> violations() {
         List<Violation> violations = new ArrayList<>();
@@ -132,8 +163,12 @@ public final class ViatraValidation {
         return disappeared;
     }
 
-    /** Detaches the engine from the resource set. */
+    /** Detaches the engine and the notifier from the resource set. */
     public void dispose() {
+        // VIATRA takes the values out of its index by reading them: they
+        // must be those it was notified of.
+        notifier.refresh();
         engine.dispose();
+        notifier.uninstall(resourceSet);
     }
 }

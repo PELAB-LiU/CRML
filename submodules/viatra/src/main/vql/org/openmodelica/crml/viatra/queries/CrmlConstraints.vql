@@ -257,3 +257,30 @@ pattern givesSIUnit(type : Type) {
     TypeParameter.name(parameter, name);
     check(name == TypeSupport.SI_UNIT);
 }
+
+//////////////////////////////
+// Declared and inferred type (no batch rule yet)
+//////////////////////////////
+// Reads derived features: VIATRA sees their changes through a notifier of
+// org.openmodelica.crml.viatra.derived, which ViatraValidation installs.
+
+/*
+ * The value of a variable has the type the variable is declared with. An
+ * Integer value is a Real. Not checked where either type is unknown.
+ */
+@Constraint(
+    key = {variable},
+    severity = "error",
+    message = "$variable.name$ is declared $declared$, but its value is $inferred$."
+)
+pattern definitionTypeMismatch(variable : Variable,
+        declared : java org.openmodelica.crml.model.base.typing.ValueType,
+        inferred : java org.openmodelica.crml.model.base.typing.ValueType) {
+    Variable.definition(variable, definition);
+    Variable.declaredType(variable, declared);
+    Value.inferredType(definition, inferred);
+    declared != inferred;
+    check(!declared.isUnknown() && !inferred.isUnknown());
+    check(!(declared.isSingle(org.openmodelica.crml.model.metamodel.BuiltinType.REAL)
+        && inferred.isSingle(org.openmodelica.crml.model.metamodel.BuiltinType.INTEGER)));
+}
