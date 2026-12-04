@@ -75,6 +75,8 @@ public class CrmlWeb {
         return "ERROR unable to parse";
       }
       session.resolve();
+      // The derived features (inferred types) changed: notify VIATRA.
+      validation.refresh();
       List<String> lines = new ArrayList<>();
       for (ViatraValidation.Violation violation : validation.violations()) {
         // Located at the first object of the model among its keys.
