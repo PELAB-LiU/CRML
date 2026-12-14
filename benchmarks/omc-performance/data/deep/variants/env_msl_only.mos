@@ -1,0 +1,4 @@
+echo(false);
+loadModel(Modelica, {"4.0.0"});
+k := 7;
+print("\n@@END\n" + getErrorString() + "\n");

@@ -1,0 +1,3 @@
+echo(false);
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/TemplateOr_verif_ref.mat", {time, b1_or_b2});
+print("\n@@END\n" + getErrorString() + "\n");

@@ -1,0 +1,4 @@
+echo(false);
+k := 7;
+for i in 1:300 loop x := k; end for;
+print("\n@@END\n" + getErrorString() + "\n");

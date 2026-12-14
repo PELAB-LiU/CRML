@@ -1,0 +1,54 @@
+variant	group	factor	value	iterations	reads_per_iteration	description
+startup	base	none		0	0	omc start, print, exit
+body_assign_const	body	loop body	j := 1;	300	0	j := 1;
+body_print_String_const	body	loop body	print(String(1));	300	0	print(String(1));
+body_print_String_sd15_const	body	loop body	print(String(0.123456789012345, significantDigits = 15));	300	0	print(String(0.123456789012345, significantDigits = 15));
+body_print_concat_const	body	loop body	print("0.1" + " " + "0.2" + "\n");	300	0	print("0.1" + " " + "0.2" + "\n");
+body_assign_loopvar	body	loop body	j := i;	300	1	j := i;
+body_print_String_loopvar	body	loop body	print(String(i));	300	1	print(String(i));
+body_print_String_global	body	loop body	print(String(k));	300	1	print(String(k));
+body_print_String_loopvar_x2	body	loop body	print(String(i) + String(i));	300	2	print(String(i) + String(i));
+body_assign_sum_loopvar_x4	body	loop body	j := i + i + i + i;	300	4	j := i + i + i + i;
+body_print_String_loopvar_x4	body	loop body	print(String(i) + String(i) + String(i) + String(i));	300	4	print(String(i) + String(i) + String(i) + String(i));
+ctx_for	ctx	context	for loop	300	1	x := k in a for loop
+ctx_while	ctx	context	while loop	300	3	x := k in a while loop (also reads n twice per iteration)
+ctx_unrolled	ctx	context	top-level statements	300	1	300 top-level statements x := k (no loop)
+ctx_unrolled_const	ctx	context	top-level statements, constant	300	0	300 top-level statements x := 7 (no read)
+ctx_function	ctx	context	inside a function	300	1	the same loop inside a Modelica function, called once
+ctx_function_defined_only	ctx	context	function defined, not called	0	0	baseline for ctx_function: define the function, do not call it
+ctx_echo_true	ctx	context	for loop, echo(true)	300	1	ctx_for with echo(true)
+size_read_r_2x1	size	elements in r	2	300	1	x := r[1, 1] with r = fill(0.5, 2, 1)
+size_read_r_2x10	size	elements in r	20	300	1	x := r[1, 1] with r = fill(0.5, 2, 10)
+size_read_r_2x100	size	elements in r	200	300	1	x := r[1, 1] with r = fill(0.5, 2, 100)
+size_read_r_2x1000	size	elements in r	2000	300	1	x := r[1, 1] with r = fill(0.5, 2, 1000)
+size_read_r_2x5000	size	elements in r	10000	300	1	x := r[1, 1] with r = fill(0.5, 2, 5000)
+size_read_r_2x10000	size	elements in r	20000	300	1	x := r[1, 1] with r = fill(0.5, 2, 10000)
+size_unread_r_2x10000	size	elements in r (not read)	20000	300	1	x := k while r = fill(0.5, 2, 10000) exists but is not read
+size_sizeof_r_2x10000	size	elements in r (size())	20000	300	1	x := size(r, 2) with r = fill(0.5, 2, 10000)
+size_setup_only_2x10000	size	elements in r (no loop)	20000	0	0	baseline: create r = fill(0.5, 2, 10000), no loop
+type_Real_2x5000	type	element type	Real	300	1	x := a[1, 1] with a = fill(0.5, 2, 5000)
+type_Integer_2x5000	type	element type	Integer	300	1	x := a[1, 1] with a = fill(1, 2, 5000)
+type_Boolean_2x5000	type	element type	Boolean	300	1	x := a[1, 1] with a = fill(true, 2, 5000)
+type_String_2x5000	type	element type	String	300	1	x := a[1, 1] with a = fill("a", 2, 5000)
+origin_result_file	origin	data origin	result_file	502	4	r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/TemplateOr_verif_ref.mat", {time, b1_or_b2});
+origin_fill	origin	data origin	fill	502	4	r := fill(0.123456789012345, 2, 502);
+origin_linspace	origin	data origin	linspace	502	4	r := {linspace(0, 1, 502), linspace(1, 2, 502)};
+env_baseline	env	session	plain	300	1	x := k in a loop (same as ctx_for)
+env_1000_vars	env	session	1000 extra variables	300	1	1000 scalar variables defined first
+env_1000_vars_only	env	session	1000 extra variables, no loop	0	0	baseline for env_1000_vars
+env_msl	env	session	MSL 4.0.0 loaded	300	1	Modelica Standard Library loaded first
+env_msl_only	env	session	MSL 4.0.0 loaded, no loop	0	0	baseline for env_msl
+scale_scalar_n150	scale	iterations (scalar k)	150	150	1	x := k
+scale_r2x502_n150	scale	iterations (r 2x502)	150	150	1	x := r[1, 1], r = 2 x 502
+scale_scalar_n300	scale	iterations (scalar k)	300	300	1	x := k
+scale_r2x502_n300	scale	iterations (r 2x502)	300	300	1	x := r[1, 1], r = 2 x 502
+scale_scalar_n600	scale	iterations (scalar k)	600	600	1	x := k
+scale_r2x502_n600	scale	iterations (r 2x502)	600	600	1	x := r[1, 1], r = 2 x 502
+scale_scalar_n1200	scale	iterations (scalar k)	1200	1200	1	x := k
+scale_r2x502_n1200	scale	iterations (r 2x502)	1200	1200	1	x := r[1, 1], r = 2 x 502
+real_DecideOver_no_ext-result	real	signals	6	3012	4	DecideOver_no_ext-result-signals.mos unchanged
+real_DecideOver_no_ext-result_noloop	real	signals (no loop)	6	0	0	DecideOver_no_ext-result-signals.mos, only the readSimulationResult calls
+real_FromUntil_no_ext-result	real	signals	2	1004	4	FromUntil_no_ext-result-signals.mos unchanged
+real_FromUntil_no_ext-result_noloop	real	signals (no loop)	2	0	0	FromUntil_no_ext-result-signals.mos, only the readSimulationResult calls
+real_TemplateOr-reference	real	signals	1	502	4	TemplateOr-reference-signals.mos unchanged
+real_TemplateOr-reference_noloop	real	signals (no loop)	1	0	0	TemplateOr-reference-signals.mos, only the readSimulationResult calls

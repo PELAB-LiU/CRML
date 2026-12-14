@@ -1,0 +1,8 @@
+echo(false);
+r := readSimulationResult("/home/user/CRML/submodules/compiler/build/testSuiteGenerated/verification/libraries/FORML_test/FromUntil_no_ext/FromUntil_no_ext_res.mat", {time, b1});
+print("@@SIGNAL b1\n");
+for i in 1:size(r, 2) loop print(String(r[1, i], significantDigits = 15) + " " + String(r[2, i], significantDigits = 15) + "\n"); end for;
+r := readSimulationResult("/home/user/CRML/submodules/compiler/build/testSuiteGenerated/verification/libraries/FORML_test/FromUntil_no_ext/FromUntil_no_ext_res.mat", {time, b2});
+print("@@SIGNAL b2\n");
+for i in 1:size(r, 2) loop print(String(r[1, i], significantDigits = 15) + " " + String(r[2, i], significantDigits = 15) + "\n"); end for;
+print("@@END\n" + getErrorString() + "\n");

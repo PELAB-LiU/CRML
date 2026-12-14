@@ -1,0 +1,5 @@
+echo(false);
+k := 7;
+n := 0;
+while n < 300 loop n := n + 1; x := k; end while;
+print("\n@@END\n" + getErrorString() + "\n");

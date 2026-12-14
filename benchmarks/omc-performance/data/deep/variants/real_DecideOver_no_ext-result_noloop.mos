@@ -1,0 +1,8 @@
+echo(false);
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, phi1});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, b1});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, P1.is_open});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, P1.isLeftBoundaryIncluded});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, P1.isRightBoundaryIncluded});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/real/DecideOver_no_ext_res.mat", {time, b_decide_over});
+print("\n@@END\n" + getErrorString() + "\n");

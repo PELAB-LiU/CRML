@@ -1,0 +1,4 @@
+echo(false);
+loadString("function f input Integer k; input Integer n; output Integer x; algorithm for i in 1:n loop x := k; end for; end f;");
+k := 7;
+print("\n@@END\n" + getErrorString() + "\n");

@@ -1,0 +1,4 @@
+echo(false);
+r := {linspace(0, 1, 502), linspace(1, 2, 502)};
+for i in 1:size(r, 2) loop print(String(r[1, i], significantDigits = 15) + " " + String(r[2, i], significantDigits = 15) + "\n"); end for;
+print("\n@@END\n" + getErrorString() + "\n");
