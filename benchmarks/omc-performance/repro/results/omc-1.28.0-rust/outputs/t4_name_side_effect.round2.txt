@@ -1,0 +1,4 @@
+x = 4
+loaded classes before = 0, after = 1
+@@END Notification: Automatically loaded package ReproLib (default) due to usage.
+

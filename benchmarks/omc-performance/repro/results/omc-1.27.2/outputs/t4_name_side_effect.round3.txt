@@ -1,0 +1,3 @@
+x = 4
+loaded classes before = 0, after = 0
+@@END 

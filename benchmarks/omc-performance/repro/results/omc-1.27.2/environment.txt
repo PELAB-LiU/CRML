@@ -1,0 +1,5 @@
+command: omc-1.27.2
+version: OpenModelica 1.27.2
+host:    Linux 6.18.44-fc-v1607 x86_64, 4 CPUs
+date:    2026-12-14T15:59:38Z
+rounds:  3
