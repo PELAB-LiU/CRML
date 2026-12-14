@@ -479,3 +479,85 @@ VerificationSpecDoc > verify(TestCase) > [119] spec-doc-examples/StringConstruct
 
 VerificationSpecDoc > verify(TestCase) > [120] spec-doc-examples/TemplateExample1.crml FAILED
     org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [121] spec-doc-examples/BooleanAccumulation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [122] spec-doc-examples/BooleanAtEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [123] spec-doc-examples/BooleanConjunctionWithEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [124] spec-doc-examples/BooleanConjunction_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [125] spec-doc-examples/BooleanConstructors_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [126] spec-doc-examples/BooleanDisjunctionWithEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [127] spec-doc-examples/BooleanDisjunction_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [128] spec-doc-examples/BooleanDuration_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [129] spec-doc-examples/BooleanEquality_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [130] spec-doc-examples/BooleanFilter_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [131] spec-doc-examples/BooleanIfThenElse_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [132] spec-doc-examples/BooleanIntegration_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [133] spec-doc-examples/BooleanNegation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [134] spec-doc-examples/ClockConstructors_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [135] spec-doc-examples/ClockCurrentTick_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [136] spec-doc-examples/ClockFilter_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [137] spec-doc-examples/ClockNumberOfTicks_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [138] spec-doc-examples/EventElapsedPhysicalTime_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [139] spec-doc-examples/EventElapsed_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [140] spec-doc-examples/IntegerBinaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [141] spec-doc-examples/IntegerUnaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [142] spec-doc-examples/PeriodClosingEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [143] spec-doc-examples/PeriodOpeningEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [144] spec-doc-examples/RealBinaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [145] spec-doc-examples/RealMultiplication_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [146] spec-doc-examples/RealUnaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [147] spec-doc-examples/SetCard_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [148] spec-doc-examples/SetOperatorsExample7_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [149] spec-doc-examples/StringConcatenation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [150] spec-doc-examples/TemplateExample1_no_ext.crml PASSED
+
+198 tests completed, 120 failed
+There were failing tests. See the report at: file:///home/user/CRML/submodules/compiler/build/reports/tests/verificationTest/index.html
+
+BUILD SUCCESSFUL in 1h 10m 26s
+23 actionable tasks: 1 executed, 22 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.1.0/userguide/configuration_cache_enabling.html

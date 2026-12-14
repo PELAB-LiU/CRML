@@ -4,3 +4,5 @@ omc --version: v1.28.0-dev.beta.1.19+ge970447.cmake
 repo commit: cf03172fdd4c9fcdba0cce4edbdd0690fed77970
 host: 4 CPUs, Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
 start: 2026-12-14T08:58:44Z
+end: 2026-12-14T10:09:11Z
+gradle wall s: 4226.320154146
