@@ -19,3 +19,10 @@ round	test	seconds	exit	output_sha256
 2	t2_read_large	7.756	0	efc3432613e97052
 3	t3_crml_pattern	11.592	0	3ec646b92acacf85
 3	t6_identification	0.058	0	6f1c6c86d6f3f315
+3	t2_read_large	11.369	0	efc3432613e97052
+3	t2_read_small	0.354	0	efc3432613e97052
+3	t1_scalar_control	0.028	0	efc3432613e97052
+3	t5_class_autoload	0.023	0	2f8987563f5d9dbb
+3	t4_name_side_effect	0.022	0	92f1f00660f5befa
+3	t1_scalar_read	1.282	0	efc3432613e97052
+3	t3_crml_control	0.030	0	6552fa40eb892ecd
