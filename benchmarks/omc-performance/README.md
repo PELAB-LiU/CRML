@@ -4,7 +4,7 @@ Benchmark of `./gradlew :compiler:verificationTest` (CRML branch `elephant`,
 commit `cf03172`) with three OpenModelica compilers. All numbers come from the
 raw data in `data/`. The scripts in `scripts/` regenerate every table and figure.
 
-Follow-ups: [DEEP-DIVE.md](DEEP-DIVE.md) isolates the slow operation inside the script; [SOURCE.md](SOURCE.md) locates it in the OpenModelica source.
+Follow-ups: [DEEP-DIVE.md](DEEP-DIVE.md) isolates the slow operation inside the script; [SOURCE.md](SOURCE.md) locates it in the OpenModelica source; [BUG-REPORT.md](BUG-REPORT.md) is the bug report, with a minimal reproduction and regression test in [repro/](repro/README.md).
 
 Scope: this localizes **where** the time goes. It does not explain **why** inside
 OpenModelica, and it proposes no fix.

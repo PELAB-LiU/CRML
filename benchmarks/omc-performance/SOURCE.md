@@ -327,6 +327,57 @@ That is, it rebuilds the package universe on every read
   and `i` twice, so it pays four auto-load attempts plus two conversions of the
   2 × 502 `r`. That gives ≈ 24 ms on 1.28.0.
 
+## Does identifying a script variable need the auto-load?
+
+No. `instScriptCref` only uses the lookup to decide whether the name ends in
+the top scope (`in_top`). The load attempt runs only after the name was not
+found anywhere (`NFLookup.mo:979-983`), and the lookup then ends in the top
+scope whether the load is attempted or not. Checked on the binaries, each with
+and without `--loadMissingLibraries=false`
+(`repro/tests/t4_name_side_effect.mos`, `t6_identification.mos`):
+
+| script | 1.27.2 | 1.28.0 / 1.28.0-rust default | 1.28 with `--loadMissingLibraries=false` |
+|---|---|---|---|
+| plain variable, loop iterator, array element | correct | correct | correct |
+| variable named like a class that is already loaded (`ReproLib := 3; a := ReproLib + 1`) | `a = 4` | `a = 4` | `a = 4` |
+| variable named like a library that is installed but not loaded | `x = 4`, nothing loaded | `x = 4`, **and the library is loaded** ("Automatically loaded package ReproLib (default) due to usage.") | `x = 4`, nothing loaded |
+| class reference `ReproLib.c` to a library not loaded | error (no auto-load in 1.27.2) | `y = 1`, library loaded | error |
+
+So the auto-load attempt changes nothing about which names are script
+variables. Its only effects on a variable read are the cost and, for a variable
+named like an installed library, loading that library. The last row is the
+feature the auto-load exists for, and it is unrelated to variable reads.
+
+## Upstream status (OpenModelica git, as of 2026-12-14)
+
+From the commit history of `maintenance/v1.28` (tip `e970447`, 2026-12-11) and
+`master` (tip `2216b5b9`, 2026-12-14). GitHub issues and discussions were not
+read.
+
+| date | commit | branch | change |
+|---|---|---|---|
+| 2026-11-01 | `9a8bc54e` | both | "[NF] Evaluate scripts with the new frontend" (#17659): `NFInteractive`, `instScriptCref`, behind `-d=nfScripting` |
+| 2026-11-02 | `086677d7` | both | "Deprecate the old frontend" (#17179): warning "The old frontend (-d=-newInst) is deprecated and will be removed after OpenModelica 1.28.0 is released" |
+| 2026-11-04 | `a608ade7` | both | "Make -d=nfScripting the default" (#17473, #17770): "Use -d=-nfScripting to get the old frontend's loop" |
+| 2026-12-01 | `5793e155` | – | `maintenance/v1.28` branches off `master` |
+| 2026-12-01 | `a2bb3fb9` | master | "[NF] Remove the -d=newInst and -d=graphInst flags" (#18517) |
+| 2026-12-03 | `726908da` | master | "[API] Remove the old script loop" (#18618): `-d=nfScripting` removed; scripts that set it get "Unknown debug flag nfScripting" |
+| 2026-12-04 | `f4094edf` | master | "Remove the rest of the old frontend" (#18663) |
+
+- **1.28.0** will most likely keep `-d=-nfScripting`: the removal is only on
+  `master`, after the branch point.
+- **After 1.28** the old loop, and with it the only switch that restores 1.27.2
+  speed, is gone.
+- **`master` still has both causes.** In `NFInst.instScriptCref`
+  (`NFInst.mo:3702-3736` on `master`) the lookup is still
+  `Lookup.lookupCref(absynCref, scope, context)` with the default
+  `loadLibraries = true`, and `NFInteractive.lookupVariable`
+  (`NFInteractive.mo:136-163`) still converts the whole value with
+  `Expression.unelabExp(ValuesUtil.valueExp(value))` (now via `valueAbsynExp`).
+  No commit on either branch changes this.
+- Not checked on a binary: the newest Rust build on build.openmodelica.org is
+  from 2026-12-02, before the removal.
+
 ## Limitations
 
 - **The Rust build's source was not inspected.** The 1.28.0-rust binary was
@@ -343,6 +394,10 @@ That is, it rebuilds the package universe on every read
   this was not verified.
 
 ## Reproduce
+
+A small self-contained package for confirming the issue, and for testing a
+fix, is in [repro/](repro/README.md); the bug report is
+[BUG-REPORT.md](BUG-REPORT.md). The measurements in this file were made with:
 
 From `benchmarks/omc-performance`, with the deep-dive variants in
 `data/deep/variants`:

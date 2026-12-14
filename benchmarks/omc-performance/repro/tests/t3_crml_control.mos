@@ -1,0 +1,5 @@
+// T3 (control): reads the same result file, without the per-sample loop.
+echo(false);
+r := readSimulationResult(getEnvironmentVar("REPRO_DIR") + "/data/TemplateOr_verif_ref.mat", {time, b1_or_b2});
+print("samples = " + String(size(r, 2)) + "\n");
+print("@@END " + getErrorString() + "\n");

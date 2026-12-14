@@ -1,0 +1,11 @@
+// T4: a script variable that has the same name as a library on the MODELICAPATH.
+// Reading it must give the variable's value and must not load the library.
+echo(false);
+setModelicaPath(getEnvironmentVar("REPRO_DIR") + "/data/lib");
+before := getClassNames();
+ReproLib := 3;
+x := ReproLib + 1;
+after := getClassNames();
+print("x = " + String(x) + "\n");
+print("loaded classes before = " + String(size(before, 1)) + ", after = " + String(size(after, 1)) + "\n");
+print("@@END " + getErrorString() + "\n");

@@ -1,0 +1,9 @@
+// T1 (control): same loop as t1_scalar_read.mos, but the body reads no variable.
+echo(false);
+k := 1;
+x := 0;
+for j in 1:500 loop
+  x := 1;
+end for;
+print("x = " + String(x) + "\n");
+print("@@END " + getErrorString() + "\n");

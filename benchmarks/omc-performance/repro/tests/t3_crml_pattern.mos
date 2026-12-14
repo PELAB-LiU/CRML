@@ -1,0 +1,7 @@
+// T3 (measured): the signal-reading loop the CRML verification harness generates
+// (Signals.java), on a real result file: 1 signal, 502 samples.
+echo(false);
+r := readSimulationResult(getEnvironmentVar("REPRO_DIR") + "/data/TemplateOr_verif_ref.mat", {time, b1_or_b2});
+print("@@SIGNAL b1_or_b2\n");
+for i in 1:size(r, 2) loop print(String(r[1, i], significantDigits = 15) + " " + String(r[2, i], significantDigits = 15) + "\n"); end for;
+print("@@END " + getErrorString() + "\n");

@@ -1,0 +1,12 @@
+// T2: 100 reads of one element of a script variable.
+// Both T2 scripts create the same two arrays; t2_read_small.mos reads from the
+// 2 x 1 array, t2_read_large.mos from the 2 x 10000 array. Nothing else differs.
+echo(false);
+small := fill(1.0, 2, 1);
+large := fill(1.0, 2, 10000);
+x := 0.0;
+for j in 1:100 loop
+  x := large[1, 1];
+end for;
+print("x = " + String(x) + "\n");
+print("@@END " + getErrorString() + "\n");

@@ -1,0 +1,7 @@
+// T5 (guard, 1.28 feature): a reference to a class in a library that is not loaded
+// yet still loads it automatically. Absent in 1.27.2.
+echo(false);
+setModelicaPath(getEnvironmentVar("REPRO_DIR") + "/data/lib");
+y := ReproLib.c;
+print("y = " + String(y) + "\n");
+print("@@END " + getErrorString() + "\n");

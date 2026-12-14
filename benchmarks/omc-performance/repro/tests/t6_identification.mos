@@ -1,0 +1,14 @@
+// T6 (guard): names that must still resolve to script variables. A variable named
+// like a class that is already loaded, a loop iterator, and an element of an array.
+echo(false);
+loadFile(getEnvironmentVar("REPRO_DIR") + "/data/lib/ReproLib/package.mo");
+ReproLib := 3;
+a := ReproLib + 1;
+s := 0;
+for i in 1:3 loop
+  s := s + i;
+end for;
+v := {10, 20, 30};
+b := v[2];
+print("a = " + String(a) + ", s = " + String(s) + ", b = " + String(b) + "\n");
+print("@@END " + getErrorString() + "\n");
