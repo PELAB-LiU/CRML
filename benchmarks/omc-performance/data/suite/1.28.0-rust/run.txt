@@ -1,0 +1,6 @@
+label: 1.28.0-rust
+omc: /usr/local/bin/omc-1.28.0-rust
+omc --version: v1.28.0-dev.2214+g86199a88e7.rust
+repo commit: 09de8624b449bdf7f3e54f4539cc72549d87e87d
+host: 4 CPUs, Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+start: 2026-12-14T10:55:35Z

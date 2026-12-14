@@ -1,0 +1,78 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35805 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+> Task :language:generateGrammarSource UP-TO-DATE
+> Task :model:generateXtext UP-TO-DATE
+> Task :model:compileJava UP-TO-DATE
+> Task :language:compileJava UP-TO-DATE
+> Task :modelica:generateXtext UP-TO-DATE
+> Task :modelica:compileJava UP-TO-DATE
+> Task :util:generateGrammarSource NO-SOURCE
+> Task :util:compileJava UP-TO-DATE
+> Task :compiler:compileJava UP-TO-DATE
+> Task :compiler:processResources UP-TO-DATE
+> Task :compiler:classes UP-TO-DATE
+> Task :test-resources:compileJava UP-TO-DATE
+> Task :test-resources:processResources UP-TO-DATE
+> Task :test-resources:classes UP-TO-DATE
+> Task :test-resources:jar UP-TO-DATE
+> Task :util-test:compileJava UP-TO-DATE
+> Task :util-test:processResources UP-TO-DATE
+> Task :util-test:classes UP-TO-DATE
+> Task :util-test:jar UP-TO-DATE
+> Task :compiler:compileTestJava UP-TO-DATE
+> Task :compiler:processTestResources UP-TO-DATE
+> Task :compiler:testClasses UP-TO-DATE
+> Task :language:processResources UP-TO-DATE
+> Task :language:classes UP-TO-DATE
+> Task :language:jar UP-TO-DATE
+> Task :model:processResources NO-SOURCE
+> Task :model:classes UP-TO-DATE
+> Task :model:jar UP-TO-DATE
+> Task :modelica:processResources NO-SOURCE
+> Task :modelica:classes UP-TO-DATE
+> Task :modelica:jar UP-TO-DATE
+> Task :util:processResources NO-SOURCE
+> Task :util:classes UP-TO-DATE
+> Task :util:jar UP-TO-DATE
+
+> Task :compiler:verificationTest
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35805 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+
+LiftCheckModelTest > verify(TestCase) > [1] lifting/LiftClockBlock_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+LiftCheckModelTest > verify(TestCase) > [2] lifting/LiftOneAxis_no_ext.crml PASSED
+
+LiftCheckModelTest > verify(TestCase) > [3] lifting/LiftTwoAxes_no_ext.crml PASSED
+
+LiftCheckModelTest > checkOverNoExt() FAILED
+    org.opentest4j.AssertionFailedError at LiftCheckModelTest.java:73
+
+VerificationETL > verify(TestCase) > [1] libraries/ETL_test/BecomesFalse.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [2] libraries/ETL_test/BecomesFalseInside.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [3] libraries/ETL_test/BecomesTrue.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [4] libraries/ETL_test/BecomesTrueInside.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [5] libraries/ETL_test/CheckOver.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [6] libraries/ETL_test/CountInside.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationETL > verify(TestCase) > [7] libraries/ETL_test/DecideOver.crml PASSED
+
+VerificationETL > verify(TestCase) > [8] libraries/ETL_test/EvaluateOver.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [9] libraries/ETL_test/Implies.crml PASSED
+
+VerificationETL > verify(TestCase) > [10] libraries/ETL_test/Inside.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
