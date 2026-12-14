@@ -293,26 +293,28 @@ def micro():
     ax.legend(loc="upper left")
     save(fig, "fig4_micro_script_parts")
 
-    # Figure 5: per-iteration cost by loop body (n = largest).
-    nmax = loops.n.max()
-    bodies = ["loop_empty", "loop_index", "loop_print", "loop_string", "loop_full"]
-    bnames = {"loop_empty": "j := i", "loop_index": "x := r[1, i]", "loop_print": "print(constant)",
-              "loop_string": "String(r[1,i], sd=15)\n+ String(r[2,i], sd=15)", "loop_full": "print(String(..) + String(..))\n(body of real script)"}
-    fig, ax = plt.subplots(figsize=(7.8, 3.6))
-    x = np.arange(len(bodies))
+    # Figure 5: per-iteration cost by loop body, at n = 500 (the real script loops over 502 samples).
+    nfig = 500
+    bodies = ["loop_print", "loop_empty", "loop_index", "loop_string", "loop_full"]
+    bnames = {"loop_empty": "j := i", "loop_index": "x := r[1, i]", "loop_print": "print(\"constant\")",
+              "loop_string": "s := String(r[1, i]) + \" \"\n+ String(r[2, i])",
+              "loop_full": "print(String(r[1, i]) + \" \"\n+ String(r[2, i]))  [real body]"}
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    y = np.arange(len(bodies))[::-1]
+    hgt = 0.8 / len(vs)
     for i, v in enumerate(vs):
-        sub = loops[(loops.version == v) & (loops.n == nmax)].set_index("body").reindex(bodies)
-        pos = x - 0.4 + wdt * (i + 0.5)
-        vals = sub.us_per_iteration.clip(lower=0.1)
-        ax.bar(pos, vals, width=wdt - 0.04, color=VCOLOR[v], label=v)
-        for p, val in zip(pos, sub.us_per_iteration):
-            ax.text(p, max(val, 0.1) * 1.15, f"{val:.0f}", ha="center", fontsize=8, color=TEXT)
-    ax.set_yscale("log")
-    ax.set_xticks(x, [bnames[b] for b in bodies], fontsize=8.5)
-    ax.set_ylabel(f"µs per loop iteration (n = {nmax})")
-    ax.set_title("Cost of one loop iteration in an omc script, by body", loc="left", color=TEXT)
-    ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left")
+        sub = loops[(loops.version == v) & (loops.n == nfig)].set_index("body").reindex(bodies)
+        pos = y + 0.4 - hgt * (i + 0.5)
+        ms = sub.us_per_iteration / 1000
+        ax.barh(pos, ms.clip(lower=0), height=hgt - 0.04, color=VCOLOR[v], label=v)
+        for p_, val in zip(pos, ms):
+            ax.text(max(val, 0) + 0.4, p_, f"{val:.2f}" if abs(val) < 1 else f"{val:.1f}", va="center",
+                    fontsize=8, color=TEXT)
+    ax.set_yticks(y, [bnames[b] for b in bodies], fontsize=8.5)
+    ax.set_xlabel(f"ms per loop iteration (n = {nfig}; median of 3, minus omc startup)")
+    ax.set_title("Cost of one iteration of a .mos for-loop, by loop body", loc="left", color=TEXT)
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="upper right")
     save(fig, "fig5_micro_loop_bodies")
 
     # Figure 6: scaling with n (constant per-iteration cost = linear).
@@ -321,6 +323,11 @@ def micro():
         sub = loops[(loops.version == v) & (loops.body == "loop_full")].sort_values("n")
         ax.plot(sub.n, sub.net_s, color=VCOLOR[v], linewidth=2, marker="o", markersize=7,
                 markeredgecolor="white", markeredgewidth=1.5, label=v)
+        if v != "1.27.2":
+            n0, t0 = sub.n.iloc[0], sub.net_s.iloc[0]
+            ax.plot([n0, 1000], [t0, t0 * 1000 / n0], color=VCOLOR[v], linewidth=1, linestyle=":")
+    ax.text(1000, 0.6, "dotted: linear extrapolation\nfrom n = 125 (1.28.x)", fontsize=8, color=TEXT2,
+            ha="right", va="top")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("loop iterations n (synthetic 2 x n array)")
     ax.set_ylabel("wall time minus startup (s)")
