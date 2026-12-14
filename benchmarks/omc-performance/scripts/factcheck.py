@@ -50,7 +50,7 @@ def main():
             common = [n for n in base if n.endswith(kind) and n in new]
             same = sum(hashlib.sha256(base[n]).digest() == hashlib.sha256(new[n]).digest() for n in common)
             rows.append({"version": v, "file_kind": kind, "in_1.27.2": sum(n.endswith(kind) for n in base),
-                         f"in_{v}": sum(n.endswith(kind) for n in new), "in_both": len(common),
+                         "in_new": sum(n.endswith(kind) for n in new), "in_both": len(common),
                          "byte_identical": same, "different": len(common) - same,
                          "different_files": ";".join(n for n in common if base[n] != new[n])})
         for n in base:

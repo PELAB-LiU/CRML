@@ -214,7 +214,32 @@ def main():
     pd.DataFrame(fits).to_csv(DER / "signals_linear_fit.csv", index=False)
     print(pd.DataFrame(fits).to_string())
 
+    retest()
     micro()
+
+
+def retest():
+    """Test-retest: the aborted first 1.28.0-rust run vs the complete one, same scripts."""
+    f = DATA / "suite-retest" / "1.28.0-rust-aborted" / "omc-invocations.tsv"
+    if not f.exists():
+        return
+    a = load_invocations("1.28.0-rust")
+    b = pd.read_csv(f, sep="\t")
+    b["case"] = b.cwd.str.replace(r".*/testSuiteGenerated/verification/", "", regex=True)
+    b["stage"] = b.args
+    b["occurrence"] = b.groupby(["case", "stage"]).cumcount()
+    m = b.merge(a, on=["case", "stage", "occurrence"], suffixes=("_run1", "_run2"))
+    m["signals"] = m.stage.isin(SIGNALS)
+    m["rel_diff_percent"] = (100 * (m.wall_s_run2 - m.wall_s_run1) / m.wall_s_run1).round(1)
+    m[["case", "stage", "occurrence", "signals", "wall_s_run1", "wall_s_run2", "rel_diff_percent"]].to_csv(
+        DER / "retest_1.28.0-rust_pairs.csv", index=False)
+    t = m.groupby("signals").agg(pairs=("stage", "size"), sum_run1_s=("wall_s_run1", "sum"),
+                                 sum_run2_s=("wall_s_run2", "sum"),
+                                 median_abs_rel_diff_percent=("rel_diff_percent", lambda x: x.abs().median()),
+                                 max_abs_rel_diff_percent=("rel_diff_percent", lambda x: x.abs().max())).reset_index()
+    t["sum_diff_percent"] = (100 * (t.sum_run2_s - t.sum_run1_s) / t.sum_run1_s).round(1)
+    t.round(2).to_csv(DER / "retest_1.28.0-rust_summary.csv", index=False)
+    print(t.round(2).to_string())
 
 
 def micro():

@@ -1,3 +1,4 @@
 version,gradle_wall_s,omc_invocations,omc_wall_sum_s,omc_killed_by_timeout,outside_omc_s,tests,passed,failed,skipped,wall_s_check.mos,user_s_check.mos,wall_s_simulate.mos,user_s_simulate.mos,wall_s_reference.mos,user_s_reference.mos,wall_s_result-names.mos,user_s_result-names.mos,wall_s_reference-names.mos,user_s_reference-names.mos,wall_s_result-signals.mos,user_s_result-signals.mos,wall_s_reference-signals.mos,user_s_reference-signals.mos
 1.27.2,205.9,416,191.2,0,14.7,198,98,97,3,50.7,87.7,84.7,179.5,2.6,2.3,4.3,4.7,3.0,2.9,22.7,31.1,23.3,32.9
 1.28.0,4226.3,315,4214.6,0,11.7,198,78,120,0,38.7,64.8,30.5,62.8,1.6,1.2,5.1,4.8,7.5,7.2,2036.1,2229.8,2095.2,2301.6
+1.28.0-rust,3681.8,315,3669.4,0,12.4,198,78,120,0,14.1,12.2,22.8,46.2,0.6,0.4,3.2,2.8,4.7,4.3,1822.7,1751.8,1801.2,1735.5
