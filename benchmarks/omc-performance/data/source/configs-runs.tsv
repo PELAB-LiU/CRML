@@ -1,0 +1,6 @@
+round	config	version	flags	env	variant	wall_s	user_s	sys_s	maxrss_kb	exit	ok	out_sha256
+1	1.28.0-rust default	1.28.0-rust	-	-	startup	0.01	0.01	0.00	45684	0	1	be7044cc4694f58e
+1	1.27.2 default	1.27.2	-	-	size_read_r_2x1000	0.07	0.08	0.01	59624	0	1	be7044cc4694f58e
+1	1.28.0 empty-library-dir	1.28.0	-	HOME=/tmp/claude-0/s/425408277887/scratchpad/emptyhome	size_read_r_2x10000	17.58	26.65	0.30	91948	0	1	be7044cc4694f58e
+1	1.28.0 empty-library-dir	1.28.0	-	HOME=/tmp/claude-0/s/425408277887/scratchpad/emptyhome	real_TemplateOr-reference	12.30	13.08	0.29	61004	0	1	4ae3863bb9f27f32
+1	1.28.0-rust default	1.28.0-rust	-	-	size_read_r_2x10000	26.93	26.29	0.40	1910356	0	1	be7044cc4694f58e

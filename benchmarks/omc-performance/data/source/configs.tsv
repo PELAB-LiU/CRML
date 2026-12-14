@@ -1,0 +1,13 @@
+label	version	env	flags
+1.27.2 default	1.27.2	-	-
+1.27.2 no-autoload	1.27.2	-	--loadMissingLibraries=false
+1.28.0 default	1.28.0	-	-
+1.28.0 no-autoload	1.28.0	-	--loadMissingLibraries=false
+1.28.0-rust default	1.28.0-rust	-	-
+1.28.0-rust no-autoload	1.28.0-rust	-	--loadMissingLibraries=false
+1.28.0 old-scripting	1.28.0	-	-d=-nfScripting
+1.28.0 old-scripting+no-autoload	1.28.0	-	--loadMissingLibraries=false -d=-nfScripting
+1.28.0 empty-library-dir	1.28.0	HOME=/tmp/claude-0/s/425408277887/scratchpad/emptyhome	-
+1.28.0-rust old-scripting	1.28.0-rust	-	-d=-nfScripting
+1.28.0-rust old-scripting+no-autoload	1.28.0-rust	-	--loadMissingLibraries=false -d=-nfScripting
+1.28.0-rust empty-library-dir	1.28.0-rust	HOME=/tmp/claude-0/s/425408277887/scratchpad/emptyhome	-
