@@ -190,8 +190,9 @@ def main():
     pd.concat(paired).to_csv(DER / "suite_paired_invocations.csv", index=False)
 
     # --- Figure 3: signal-reading time vs loop iterations, per case -----------
-    work = iterations_per_case("1.27.2")
-    sig = inv[inv.stage.isin(SIGNALS)].merge(work, on=["case", "stage"], how="left")
+    # Each version's own logs give its iteration count (simulations differ per version).
+    work = pd.concat([iterations_per_case(v).assign(version=v) for v in vs], ignore_index=True)
+    sig = inv[inv.stage.isin(SIGNALS)].merge(work, on=["version", "case", "stage"], how="left")
     sig.to_csv(DER / "signals_time_vs_iterations.csv", index=False)
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     fits = []
@@ -228,6 +229,11 @@ def micro():
     s["all_ok"] = d.groupby(["variant", "version"]).ok.min().values
     s.round(4).to_csv(DER / "micro_summary.csv", index=False)
     print(s.round(3).to_string())
+    # Same output in every run and every version? (one distinct hash per variant = yes)
+    ident = (d.groupby("variant").agg(runs=("out_sha256", "size"), distinct_outputs=("out_sha256", "nunique"),
+                                      all_ok=("ok", "min")).reset_index())
+    ident.to_csv(DER / "micro_output_identity.csv", index=False)
+    print(ident.to_string())
 
     # Per-iteration cost of each loop body at each n, net of the startup baseline.
     start = s[s.variant == "startup"].set_index("version")["median"]

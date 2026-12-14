@@ -1,0 +1,4 @@
+echo(false);
+r := fill(0.123456789012345, 2, 250);
+for i in 1:size(r, 2) loop print("0.123456789012345 0.987654321098765\n"); end for;
+print("@@END\n" + getErrorString() + "\n");

@@ -1,0 +1,4 @@
+echo(false);
+r := fill(0.123456789012345, 2, 500);
+for i in 1:size(r, 2) loop s := String(r[1, i], significantDigits = 15) + " " + String(r[2, i], significantDigits = 15) + "\n"; end for;
+print("@@END\n" + getErrorString() + "\n");

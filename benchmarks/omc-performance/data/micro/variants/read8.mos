@@ -1,0 +1,10 @@
+echo(false);
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_true});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_false});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_undecided});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_undefined});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_cte_false_true});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_cte_false_false});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_cte_false_undecided});
+r := readSimulationResult("/home/user/CRML/benchmarks/omc-performance/data/inputs/CteFalse_no_ext_res.mat", {time, b_cte_false_undefined});
+print("@@END\n" + getErrorString() + "\n");
