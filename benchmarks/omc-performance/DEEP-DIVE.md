@@ -1,6 +1,6 @@
 # Deep dive: why is the signal-reading `.mos` script slow in omc 1.28?
 
-This follows [README.md](README.md). That report localized the verification
+This follows [README.md](README.md); the code responsible is located in [SOURCE.md](SOURCE.md). That report localized the verification
 suite's slowdown to the per-sample loop of the signal-reading scripts
 (`result-signals.mos` / `reference-signals.mos`). Here, variants of that script
 isolate which operation costs the time and whether the input data matters.

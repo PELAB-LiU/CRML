@@ -1,0 +1,8 @@
+variant,runs,distinct_outputs,all_ok
+body_print_String_sd15_const,36,1,1
+env_baseline,36,1,1
+origin_fill,36,1,1
+real_TemplateOr-reference,36,1,1
+size_read_r_2x1000,36,1,1
+size_read_r_2x10000,36,1,1
+startup,36,1,1

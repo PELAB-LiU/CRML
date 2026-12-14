@@ -1,0 +1,15 @@
+version,script,category,samples,percent
+1.28.0,big,evaluating it (NFCeval),9,22.5
+1.28.0,big,library auto-load attempt (NFLookup.loadLibrary),2,5.0
+1.28.0,big,other,3,7.5
+1.28.0,big,typing the expression (NFTyping),22,55.0
+1.28.0,big,value -> expression (NFInteractive.lookupVariable),4,10.0
+1.28.0,scalar,library auto-load attempt (NFLookup.loadLibrary),40,100.0
+1.28.0-rust,big,evaluating it (NFCeval),17,42.5
+1.28.0-rust,big,library auto-load attempt (NFLookup.loadLibrary),1,2.5
+1.28.0-rust,big,other,2,5.0
+1.28.0-rust,big,typing the expression (NFTyping),19,47.5
+1.28.0-rust,big,value -> expression (NFInteractive.lookupVariable),1,2.5
+1.28.0-rust,scalar,library auto-load attempt (NFLookup.loadLibrary),33,91.7
+1.28.0-rust,scalar,other,1,2.8
+1.28.0-rust,scalar,value -> expression (NFInteractive.lookupVariable),2,5.6

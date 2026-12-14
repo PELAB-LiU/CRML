@@ -1,0 +1,17 @@
+version	config	flags	reads	syscalls	openat	getdents64
+1.27.2	default	-	100	1006	113	0
+1.27.2	default	-	200	999	113	0
+1.27.2	no-autoload	--loadMissingLibraries=false	100	1016	113	0
+1.27.2	no-autoload	--loadMissingLibraries=false	200	1048	113	0
+1.28.0	default	-	100	5437	886	400
+1.28.0	default	-	200	9875	1686	800
+1.28.0	no-autoload	--loadMissingLibraries=false	100	997	85	0
+1.28.0	no-autoload	--loadMissingLibraries=false	200	965	85	0
+1.28.0	old-scripting	-d=-nfScripting	100	988	83	0
+1.28.0	old-scripting	-d=-nfScripting	200	1000	83	0
+1.28.0-rust	default	-	100	10929	1468	400
+1.28.0-rust	default	-	200	21012	2868	800
+1.28.0-rust	no-autoload	--loadMissingLibraries=false	100	745	67	0
+1.28.0-rust	no-autoload	--loadMissingLibraries=false	200	745	67	0
+1.28.0-rust	old-scripting	-d=-nfScripting	100	694	66	0
+1.28.0-rust	old-scripting	-d=-nfScripting	200	690	66	0
