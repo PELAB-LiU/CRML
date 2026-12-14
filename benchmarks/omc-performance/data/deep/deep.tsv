@@ -2,3 +2,4 @@ round	version	variant	wall_s	user_s	sys_s	maxrss_kb	exit	ok	out_sha256
 1	1.27.2	scale_scalar_n300	0.07	0.06	0.02	50008	0	1	be7044cc4694f58e
 1	1.28.0	type_Real_2x5000	11.42	14.67	0.23	77640	0	1	be7044cc4694f58e
 1	1.27.2	startup	0.07	0.04	0.02	49280	0	1	be7044cc4694f58e
+1	1.28.0-rust	size_read_r_2x10000	44.97	43.38	0.62	1910580	0	1	be7044cc4694f58e
