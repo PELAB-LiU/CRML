@@ -11,7 +11,7 @@
 In omc 1.28, every time a `.mos` statement reads a script variable, omc
 
 1. **tries to auto-load a library with the variable's name** (directory listings,
-   library metadata, package-manager resolution), which costs a fixed ~4 ms per
+   library metadata, package-manager resolution), which costs a fixed ~2.5–4 ms per
    read; and
 2. **converts the variable's whole value back into a Modelica expression and
    instantiates, types and evaluates it again**, even when only one element is
@@ -54,7 +54,25 @@ cd repro && ./run-repro.sh omc
 Median of 3 runs on a 4-vCPU Linux x86_64 machine
 (`repro/results/*/summary.txt`):
 
-REPRO_TABLE
+| configuration | T1 ms/read | T2 extra ms/read | T3 ms/sample | T1 | T2 | T3 | T4 | T5 (guard) | T6 (guard) |
+|---|---|---|---|---|---|---|---|---|---|
+| `omc-1.27.2` | -0.054 | -0.070 | 0.163 | PASS | PASS | PASS | PASS | FAIL | PASS |
+| `omc-1.28.0` | 4.202 | 45.630 | 21.578 | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
+| `omc-1.28.0-rust` | 2.512 | 78.410 | 17.932 | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
+| `omc-1.28.0 --loadMissingLibraries=false` | 0.004 | 45.430 | 4.289 | PASS | FAIL | FAIL | PASS | FAIL | PASS |
+| `omc-1.28.0 -d=-nfScripting` | -0.044 | -0.010 | 0.171 | PASS | PASS | PASS | PASS | FAIL | PASS |
+| `omc-1.28.0-rust --loadMissingLibraries=false` | -0.002 | 107.590 | 7.878 | PASS | FAIL | FAIL | PASS | FAIL | PASS |
+| `omc-1.28.0-rust -d=-nfScripting` | -0.054 | 0.080 | 0.388 | PASS | PASS | PASS | PASS | FAIL | PASS |
+
+Limits: T1 < 0.5 ms, T2 < 0.5 ms, T3 < 2 ms. Times are medians of 3 rounds; values near zero or below it are timing noise.
+
+![Reproduction results](figures/repro_r1_tests.png)
+
+T1 isolates cause (1): `--loadMissingLibraries=false` removes it completely
+(4.2 ms → ≈0) without changing T2. T2 isolates cause (2) (45.6 ms per read of
+a 2 × 10000 array, about 2.3 µs per element). T5 and T6 are guards for a fix,
+not symptoms: T5 fails wherever class auto-loading is absent, including
+1.27.2.
 
 ## Impact on a real project
 
@@ -77,9 +95,9 @@ Each sample reads `r` twice and the loop variable `i` twice.
 | one real script (1 signal × 502 samples) | 0.14 s | 12.17 s | 10.46 s |
 | longest single omc process in the suite | 6.3 s (a simulation) | 263 s (a signal script) | 245 s (a signal script) |
 
-The harness kills omc after 300 s, so on slower machines the longest scripts
-time out and tests fail instead of only running slowly. The user who reported
-it sees ~7 min with 1.27.2 and ~55 min with 1.28.0.
+The harness kills omc after 300 s, so on a slower machine the longest scripts
+could time out, making tests fail instead of only running slowly. On a second
+(developer) machine the suite takes ~7 min with 1.27.2 and ~55 min with 1.28.0.
 
 ## Where it happens
 

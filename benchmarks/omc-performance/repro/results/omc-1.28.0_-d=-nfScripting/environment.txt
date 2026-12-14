@@ -1,0 +1,5 @@
+command: omc-1.28.0 -d=-nfScripting
+version: v1.28.0-dev.beta.1.19+ge970447.cmake
+host:    Linux 6.18.44-fc-v1607 x86_64, 4 CPUs
+date:    2026-12-14T16:02:02Z
+rounds:  3

@@ -1,0 +1,5 @@
+command: omc-1.28.0-rust -d=-nfScripting
+version: v1.28.0-dev.2214+g86199a88e7.rust
+host:    Linux 6.18.44-fc-v1607 x86_64, 4 CPUs
+date:    2026-12-14T16:02:46Z
+rounds:  3

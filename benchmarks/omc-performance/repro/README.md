@@ -16,7 +16,7 @@ and no simulation: only an `omc` binary, bash, coreutils and awk.
 The first argument is the omc command; any further arguments are passed to omc.
 `ROUNDS` (default 3) sets how often each script runs; the median is used.
 `OUT` sets the output directory (default `results/<label of the command>`).
-On an affected omc one run takes about 1.5 minutes, on an unaffected one a few
+On an affected omc one run takes about a minute, on an unaffected one a few
 seconds. The exit status is 0 only if every test passes.
 
 ## The tests
@@ -48,7 +48,35 @@ and configurations print exactly the same bytes.
 
 ## Results on the reference machine
 
-RESULTS_TABLE
+| configuration | T1 ms/read | T2 extra ms/read | T3 ms/sample | T1 | T2 | T3 | T4 | T5 (guard) | T6 (guard) |
+|---|---|---|---|---|---|---|---|---|---|
+| `omc-1.27.2` | -0.054 | -0.070 | 0.163 | PASS | PASS | PASS | PASS | FAIL | PASS |
+| `omc-1.28.0` | 4.202 | 45.630 | 21.578 | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
+| `omc-1.28.0-rust` | 2.512 | 78.410 | 17.932 | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
+| `omc-1.28.0 --loadMissingLibraries=false` | 0.004 | 45.430 | 4.289 | PASS | FAIL | FAIL | PASS | FAIL | PASS |
+| `omc-1.28.0 -d=-nfScripting` | -0.044 | -0.010 | 0.171 | PASS | PASS | PASS | PASS | FAIL | PASS |
+| `omc-1.28.0-rust --loadMissingLibraries=false` | -0.002 | 107.590 | 7.878 | PASS | FAIL | FAIL | PASS | FAIL | PASS |
+| `omc-1.28.0-rust -d=-nfScripting` | -0.054 | 0.080 | 0.388 | PASS | PASS | PASS | PASS | FAIL | PASS |
+
+Limits: T1 < 0.5 ms, T2 < 0.5 ms, T3 < 2 ms. Times are medians of 3 rounds; values near zero or below it are timing noise.
+
+![Reproduction results](../figures/repro_r1_tests.png)
+
+- **Every 1.28 default build fails T1–T4**, and 1.27.2 passes them. T3 printed
+  byte-identical output in all 21 runs (7 configurations × 3 rounds).
+- **The two causes separate cleanly.** With `--loadMissingLibraries=false`, T1
+  drops from 4.2 ms to ≈0 and T4 passes, while T2 is unchanged (45.4 vs 45.6 ms
+  per read on 1.28.0). So T1 measures only the auto-load attempt and T2 only the
+  whole-value round trip.
+- **`-d=-nfScripting` passes T1–T4 and fails T5**: it restores 1.27.2 speed by
+  dropping the new script loop, and with it the class auto-load.
+- **Noise.** The spread of the three rounds is small next to the limits. The
+  largest is 1.28.0-rust T2, whose rounds range from about 74 to 111 ms per read
+  (cause not investigated); that is still more than 100× the limit.
+- Exit status 1 in `runs.tsv` occurs only for T5 on configurations without the
+  auto-load feature (the script stops at the unknown class).
+- A whole run of the package took 57–62 s on the affected default builds and
+  about 2 s on the unaffected ones (3 rounds).
 
 Per-run times, output hashes and the full output of every run are in
 `results/<configuration>/` (`runs.tsv`, `summary.txt`, `environment.txt`,

@@ -86,19 +86,21 @@ def main():
         shown = np.maximum(vals, FLOOR)
         ax.barh(y, shown, height=0.6, color=SERIES[0])
         ax.axvline(lim, color=TEXT, linestyle="--", linewidth=1)
-        ax.text(lim * 1.08, y[0] + 0.55, f"limit {lim:g} ms", fontsize=8, color=TEXT2, va="bottom")
+        ax.text(lim * 1.08, y[-1] - 0.55, f"limit {lim:g} ms", fontsize=8, color=TEXT2, va="center")
         ax.set_xscale("log")
         ax.set_xlim(FLOOR * 0.8, 400)
+        ax.set_ylim(y[-1] - 0.9, y[0] + 0.5)
         for yy, v, r in zip(y, vals, rows):
             txt = f"{v:.2f}" if v >= 0.1 else ("≈0" if v < FLOOR else f"{v:.3f}")
-            ax.text(max(v, FLOOR) * 1.15, yy, f"{txt}  {r[m]}", va="center", fontsize=8, color=TEXT)
+            ax.text(max(v, FLOOR) * 1.15, yy, f"{txt}  {r[m]}", va="center", fontsize=8, color=TEXT,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1))
         ax.set_title(title, loc="left", fontsize=9.5, color=TEXT)
         ax.grid(axis="y", visible=False)
         ax.set_xlabel("ms (log scale, median of 3 rounds)")
     axes[0].set_yticks(y, [label(r["configuration"]) for r in rows], fontsize=8.5)
     fig.suptitle("Reproduction package: each 1.28 default build fails T1-T3; 1.27.2 and -d=-nfScripting pass",
                  x=0.01, ha="left", color=TEXT)
-    fig.text(0.01, 0.01, "Values at or below 0 (timing noise) are drawn at 0.01 ms and labelled ≈0.",
+    fig.text(0.01, 0.01, "Values below 0.01 ms, including negative ones (timing noise), are drawn at 0.01 ms and labelled ≈0. T4-T6 are pass/fail checks without a time; see the table.",
              fontsize=8, color=TEXT2)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     for ext in ("png", "svg"):

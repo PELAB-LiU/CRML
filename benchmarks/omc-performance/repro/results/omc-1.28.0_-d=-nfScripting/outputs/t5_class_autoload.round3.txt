@@ -1,0 +1,7 @@
+Error processing file: /home/user/CRML/benchmarks/omc-performance/repro/tests/t5_class_autoload.mos
+[/home/user/CRML/benchmarks/omc-performance/repro/tests/t5_class_autoload.mos:5:1-5:16:writable] Error: Variable ReproLib.c not found in scope <global scope>.
+
+# Error encountered! Exiting...
+# Please check the error message and the flags.
+
+Execution failed!

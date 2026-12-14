@@ -236,3 +236,6 @@ python3 benchmarks/omc-performance/scripts/micro/make-variants.py benchmarks/omc
 | `data/derived/*.csv` | tables computed from the raw data |
 | `figures/*.svg`, `figures/*.png` | figures 1–6 |
 | `scripts/` | everything used to produce the above |
+| `BUG-REPORT.md` | bug report for OpenModelica, with the minimal reproduction and code locations |
+| `repro/` | self-contained reproduction and regression test (`run-repro.sh`), with results for 7 configurations |
+| `figures/repro_r1_tests.*`, `scripts/repro/summarize-repro.py` | figure and summary of the reproduction runs |

@@ -1,0 +1,8 @@
+configuration,version,rounds,nonzero_exits,total_s,T1_ms,T1_spread_ms,T2_ms,T2_spread_ms,T3_ms,T3_spread_ms,T1,T2,T3,T4,T5,T6,t3_distinct_outputs
+omc-1.27.2,OpenModelica 1.27.2,3,3,2.0,-0.054,0.022,-0.07,0.1,0.163,0.014,PASS,PASS,PASS,PASS,FAIL,PASS,1
+omc-1.28.0,v1.28.0-dev.beta.1.19+ge970447.cmake,3,0,57.1,4.202,0.88,45.63,3.27,21.578,0.755,FAIL,FAIL,FAIL,FAIL,PASS,PASS,1
+omc-1.28.0-rust,v1.28.0-dev.2214+g86199a88e7.rust,3,0,62.0,2.512,0.112,78.41,36.13,17.932,5.211,FAIL,FAIL,FAIL,FAIL,PASS,PASS,1
+omc-1.28.0 --loadMissingLibraries=false,v1.28.0-dev.beta.1.19+ge970447.cmake,3,3,21.4,0.004,0.004,45.43,3.26,4.289,0.235,PASS,FAIL,FAIL,PASS,FAIL,PASS,1
+omc-1.28.0 -d=-nfScripting,v1.28.0-dev.beta.1.19+ge970447.cmake,3,3,1.9,-0.044,0.014,-0.01,0.07,0.171,0.036,PASS,PASS,PASS,PASS,FAIL,PASS,1
+omc-1.28.0-rust --loadMissingLibraries=false,v1.28.0-dev.2214+g86199a88e7.rust,3,3,41.6,-0.002,0.024,107.59,35.17,7.878,1.018,PASS,FAIL,FAIL,PASS,FAIL,PASS,1
+omc-1.28.0-rust -d=-nfScripting,v1.28.0-dev.2214+g86199a88e7.rust,3,3,1.5,-0.054,0.002,0.08,0.32,0.388,0.028,PASS,PASS,PASS,PASS,FAIL,PASS,1
