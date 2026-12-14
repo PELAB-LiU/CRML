@@ -1,0 +1,160 @@
+variant,version,n,median_s,min_s,max_s,mean_s,std_s,user_median_s,maxrss_mb,all_ok,distinct_outputs,group,factor,value,iterations,reads_per_iteration,description,cv_percent,baseline,baseline_s,net_s,ms_per_iteration,ms_per_read
+body_assign_const,1.27.2,3,0.07,0.07,0.09,0.0767,0.0115,0.08,53.2031,1,1,body,loop body,j := 1;,300,0,j := 1;,15.0613,startup,0.05,0.02,0.0667,
+body_assign_const,1.28.0,3,0.06,0.05,0.07,0.06,0.01,0.04,46.6328,1,1,body,loop body,j := 1;,300,0,j := 1;,16.6667,startup,0.06,0.0,0.0,
+body_assign_const,1.28.0-rust,3,0.01,0.01,0.02,0.0133,0.0058,0.01,45.082,1,1,body,loop body,j := 1;,300,0,j := 1;,43.3013,startup,0.02,-0.01,-0.0333,
+body_assign_loopvar,1.27.2,3,0.05,0.05,0.06,0.0533,0.0058,0.05,48.9414,1,1,body,loop body,j := i;,300,1,j := i;,10.8253,startup,0.05,0.0,0.0,0.0
+body_assign_loopvar,1.28.0,3,1.65,1.58,1.68,1.6367,0.0513,1.54,57.0781,1,1,body,loop body,j := i;,300,1,j := i;,3.1354,startup,0.06,1.59,5.3,5.3
+body_assign_loopvar,1.28.0-rust,3,0.87,0.86,1.02,0.9167,0.0896,0.82,60.6562,1,1,body,loop body,j := i;,300,1,j := i;,9.7777,startup,0.02,0.85,2.8333,2.8333
+body_assign_sum_loopvar_x4,1.27.2,3,0.08,0.08,0.1,0.0867,0.0115,0.1,53.3398,1,1,body,loop body,j := i + i + i + i;,300,4,j := i + i + i + i;,13.3235,startup,0.05,0.03,0.1,0.025
+body_assign_sum_loopvar_x4,1.28.0,3,5.6,5.53,5.75,5.6267,0.1124,5.52,58.207,1,1,body,loop body,j := i + i + i + i;,300,4,j := i + i + i + i;,1.9976,startup,0.06,5.54,18.4667,4.6167
+body_assign_sum_loopvar_x4,1.28.0-rust,3,3.43,2.97,3.98,3.46,0.5057,3.26,62.3984,1,1,body,loop body,j := i + i + i + i;,300,4,j := i + i + i + i;,14.6147,startup,0.02,3.41,11.3667,2.8417
+body_print_String_const,1.27.2,3,0.08,0.08,0.1,0.0867,0.0115,0.08,58.207,1,1,body,loop body,print(String(1));,300,0,print(String(1));,13.3235,startup,0.05,0.03,0.1,
+body_print_String_const,1.28.0,3,0.06,0.06,0.06,0.06,0.0,0.05,51.457,1,1,body,loop body,print(String(1));,300,0,print(String(1));,0.0,startup,0.06,0.0,0.0,
+body_print_String_const,1.28.0-rust,3,0.02,0.02,0.02,0.02,0.0,0.01,45.2227,1,1,body,loop body,print(String(1));,300,0,print(String(1));,0.0,startup,0.02,0.0,0.0,
+body_print_String_global,1.27.2,3,0.09,0.08,0.11,0.0933,0.0153,0.09,58.2188,1,1,body,loop body,print(String(k));,300,1,print(String(k));,16.3663,startup,0.05,0.04,0.1333,0.1333
+body_print_String_global,1.28.0,3,1.46,1.42,1.7,1.5267,0.1514,1.42,58.3945,1,1,body,loop body,print(String(k));,300,1,print(String(k));,9.9195,startup,0.06,1.4,4.6667,4.6667
+body_print_String_global,1.28.0-rust,3,0.91,0.9,1.0,0.9367,0.0551,0.87,62.875,1,1,body,loop body,print(String(k));,300,1,print(String(k));,5.88,startup,0.02,0.89,2.9667,2.9667
+body_print_String_loopvar,1.27.2,3,0.1,0.09,0.1,0.0967,0.0058,0.11,58.2891,1,1,body,loop body,print(String(i));,300,1,print(String(i));,5.9726,startup,0.05,0.05,0.1667,0.1667
+body_print_String_loopvar,1.28.0,3,1.47,1.45,1.63,1.5167,0.0987,1.4,58.3672,1,1,body,loop body,print(String(i));,300,1,print(String(i));,6.5049,startup,0.06,1.41,4.7,4.7
+body_print_String_loopvar,1.28.0-rust,3,1.02,0.89,1.04,0.9833,0.0814,0.93,62.5234,1,1,body,loop body,print(String(i));,300,1,print(String(i));,8.2826,startup,0.02,1.0,3.3333,3.3333
+body_print_String_loopvar_x2,1.27.2,3,0.11,0.1,0.11,0.1067,0.0058,0.11,58.3125,1,1,body,loop body,print(String(i) + String(i));,300,2,print(String(i) + String(i));,5.4127,startup,0.05,0.06,0.2,0.1
+body_print_String_loopvar_x2,1.28.0,3,3.32,2.82,3.51,3.2167,0.3564,3.17,58.4062,1,1,body,loop body,print(String(i) + String(i));,300,2,print(String(i) + String(i));,11.0803,startup,0.06,3.26,10.8667,5.4333
+body_print_String_loopvar_x2,1.28.0-rust,3,1.97,1.51,2.03,1.8367,0.2845,1.84,60.6523,1,1,body,loop body,print(String(i) + String(i));,300,2,print(String(i) + String(i));,15.4894,startup,0.02,1.95,6.5,3.25
+body_print_String_loopvar_x4,1.27.2,3,0.12,0.11,0.13,0.12,0.01,0.14,58.3711,1,1,body,loop body,print(String(i) + String(i) + String(i) + String(i));,300,4,print(String(i) + String(i) + String(i) + String(i));,8.3333,startup,0.05,0.07,0.2333,0.0583
+body_print_String_loopvar_x4,1.28.0,3,5.73,5.71,5.78,5.74,0.0361,5.6,58.4258,1,1,body,loop body,print(String(i) + String(i) + String(i) + String(i));,300,4,print(String(i) + String(i) + String(i) + String(i));,0.6281,startup,0.06,5.67,18.9,4.725
+body_print_String_loopvar_x4,1.28.0-rust,3,3.44,2.96,3.61,3.3367,0.3371,3.3,62.6016,1,1,body,loop body,print(String(i) + String(i) + String(i) + String(i));,300,4,print(String(i) + String(i) + String(i) + String(i));,10.1028,startup,0.02,3.42,11.4,2.85
+body_print_String_sd15_const,1.27.2,3,0.1,0.09,0.1,0.0967,0.0058,0.12,58.2891,1,1,body,loop body,"print(String(0.123456789012345, significantDigits = 15));",300,0,"print(String(0.123456789012345, significantDigits = 15));",5.9726,startup,0.05,0.05,0.1667,
+body_print_String_sd15_const,1.28.0,3,0.06,0.06,0.07,0.0633,0.0058,0.06,50.3789,1,1,body,loop body,"print(String(0.123456789012345, significantDigits = 15));",300,0,"print(String(0.123456789012345, significantDigits = 15));",9.1161,startup,0.06,0.0,0.0,
+body_print_String_sd15_const,1.28.0-rust,3,0.02,0.02,0.03,0.0233,0.0058,0.01,45.3867,1,1,body,loop body,"print(String(0.123456789012345, significantDigits = 15));",300,0,"print(String(0.123456789012345, significantDigits = 15));",24.7436,startup,0.02,0.0,0.0,
+body_print_concat_const,1.27.2,3,0.09,0.09,0.1,0.0933,0.0058,0.09,58.2422,1,1,body,loop body,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",300,0,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",6.1859,startup,0.05,0.04,0.1333,
+body_print_concat_const,1.28.0,3,0.06,0.05,0.06,0.0567,0.0058,0.05,47.4727,1,1,body,loop body,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",300,0,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",10.1885,startup,0.06,0.0,0.0,
+body_print_concat_const,1.28.0-rust,3,0.02,0.02,0.02,0.02,0.0,0.01,45.1172,1,1,body,loop body,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",300,0,"print(""0.1"" + "" "" + ""0.2"" + ""\n"");",0.0,startup,0.02,0.0,0.0,
+ctx_echo_true,1.27.2,3,0.06,0.05,0.06,0.0567,0.0058,0.05,49.7773,1,1,ctx,context,"for loop, echo(true)",300,1,ctx_for with echo(true),10.1885,startup,0.05,0.01,0.0333,0.0333
+ctx_echo_true,1.28.0,3,1.61,1.24,1.77,1.54,0.2718,1.51,57.0547,1,1,ctx,context,"for loop, echo(true)",300,1,ctx_for with echo(true),17.6523,startup,0.06,1.55,5.1667,5.1667
+ctx_echo_true,1.28.0-rust,3,0.95,0.85,0.99,0.93,0.0721,0.9,60.7422,1,1,ctx,context,"for loop, echo(true)",300,1,ctx_for with echo(true),7.7539,startup,0.02,0.93,3.1,3.1
+ctx_for,1.27.2,3,0.05,0.05,0.05,0.05,0.0,0.05,48.918,1,1,ctx,context,for loop,300,1,x := k in a for loop,0.0,startup,0.05,0.0,0.0,0.0
+ctx_for,1.28.0,3,1.42,1.28,1.58,1.4267,0.1501,1.36,57.0547,1,1,ctx,context,for loop,300,1,x := k in a for loop,10.5218,startup,0.06,1.36,4.5333,4.5333
+ctx_for,1.28.0-rust,3,0.86,0.75,0.87,0.8267,0.0666,0.8,62.7148,1,1,ctx,context,for loop,300,1,x := k in a for loop,8.0544,startup,0.02,0.84,2.8,2.8
+ctx_function,1.27.2,3,0.07,0.06,0.07,0.0667,0.0058,0.05,51.7148,1,1,ctx,context,inside a function,300,1,"the same loop inside a Modelica function, called once",8.6603,ctx_function_defined_only,0.06,0.01,0.0333,0.0333
+ctx_function,1.28.0,3,0.07,0.06,0.09,0.0733,0.0153,0.06,50.1172,1,1,ctx,context,inside a function,300,1,"the same loop inside a Modelica function, called once",20.8299,ctx_function_defined_only,0.06,0.01,0.0333,0.0333
+ctx_function,1.28.0-rust,3,0.03,0.03,0.03,0.03,0.0,0.01,59.9844,1,1,ctx,context,inside a function,300,1,"the same loop inside a Modelica function, called once",0.0,ctx_function_defined_only,0.02,0.01,0.0333,0.0333
+ctx_function_defined_only,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.06,49.5508,1,1,ctx,context,"function defined, not called",0,0,"baseline for ctx_function: define the function, do not call it",9.1161,startup,0.05,0.01,,
+ctx_function_defined_only,1.28.0,3,0.06,0.05,0.07,0.06,0.01,0.05,48.9883,1,1,ctx,context,"function defined, not called",0,0,"baseline for ctx_function: define the function, do not call it",16.6667,startup,0.06,0.0,,
+ctx_function_defined_only,1.28.0-rust,3,0.02,0.02,0.02,0.02,0.0,0.01,46.2031,1,1,ctx,context,"function defined, not called",0,0,"baseline for ctx_function: define the function, do not call it",0.0,startup,0.02,0.0,,
+ctx_unrolled,1.27.2,3,0.05,0.05,0.06,0.0533,0.0058,0.05,48.8047,1,1,ctx,context,top-level statements,300,1,300 top-level statements x := k (no loop),10.8253,startup,0.05,0.0,0.0,0.0
+ctx_unrolled,1.28.0,3,1.48,1.45,1.62,1.5167,0.0907,1.42,56.3359,1,1,ctx,context,top-level statements,300,1,300 top-level statements x := k (no loop),5.9827,startup,0.06,1.42,4.7333,4.7333
+ctx_unrolled,1.28.0-rust,3,1.03,1.03,1.04,1.0333,0.0058,0.95,61.7617,1,1,ctx,context,top-level statements,300,1,300 top-level statements x := k (no loop),0.5587,startup,0.02,1.01,3.3667,3.3667
+ctx_unrolled_const,1.27.2,3,0.07,0.07,0.07,0.07,0.0,0.09,54.0664,1,1,ctx,context,"top-level statements, constant",300,0,300 top-level statements x := 7 (no read),0.0,startup,0.05,0.02,0.0667,
+ctx_unrolled_const,1.28.0,3,0.06,0.05,0.06,0.0567,0.0058,0.04,46.4688,1,1,ctx,context,"top-level statements, constant",300,0,300 top-level statements x := 7 (no read),10.1885,startup,0.06,0.0,0.0,
+ctx_unrolled_const,1.28.0-rust,3,0.02,0.01,0.02,0.0167,0.0058,0.01,44.875,1,1,ctx,context,"top-level statements, constant",300,0,300 top-level statements x := 7 (no read),34.641,startup,0.02,0.0,0.0,
+ctx_while,1.27.2,3,0.09,0.08,0.11,0.0933,0.0153,0.11,65.125,1,1,ctx,context,while loop,300,3,x := k in a while loop (also reads n twice per iteration),16.3663,startup,0.05,0.04,0.1333,0.0444
+ctx_while,1.28.0,3,4.21,4.17,4.99,4.4567,0.4623,4.12,58.1719,1,1,ctx,context,while loop,300,3,x := k in a while loop (also reads n twice per iteration),10.3735,startup,0.06,4.15,13.8333,4.6111
+ctx_while,1.28.0-rust,3,2.54,2.5,3.01,2.6833,0.2836,2.44,62.3555,1,1,ctx,context,while loop,300,3,x := k in a while loop (also reads n twice per iteration),10.5692,startup,0.02,2.52,8.4,2.8
+env_1000_vars,1.27.2,3,1.73,1.73,2.01,1.8233,0.1617,2.76,60.3711,1,1,env,session,1000 extra variables,300,1,1000 scalar variables defined first,8.8661,env_1000_vars_only,1.81,-0.08,-0.2667,-0.2667
+env_1000_vars,1.28.0,3,1.44,1.43,1.45,1.44,0.01,1.41,60.3398,1,1,env,session,1000 extra variables,300,1,1000 scalar variables defined first,0.6944,env_1000_vars_only,0.09,1.35,4.5,4.5
+env_1000_vars,1.28.0-rust,3,0.95,0.88,1.13,0.9867,0.129,0.88,62.7617,1,1,env,session,1000 extra variables,300,1,1000 scalar variables defined first,13.0713,env_1000_vars_only,0.1,0.85,2.8333,2.8333
+env_1000_vars_only,1.27.2,3,1.81,1.58,1.89,1.76,0.1609,2.76,60.3672,1,1,env,session,"1000 extra variables, no loop",0,0,baseline for env_1000_vars,9.144,startup,0.05,1.76,,
+env_1000_vars_only,1.28.0,3,0.09,0.08,0.1,0.09,0.01,0.09,58.1914,1,1,env,session,"1000 extra variables, no loop",0,0,baseline for env_1000_vars,11.1111,startup,0.06,0.03,,
+env_1000_vars_only,1.28.0-rust,3,0.1,0.1,0.11,0.1033,0.0058,0.09,44.8555,1,1,env,session,"1000 extra variables, no loop",0,0,baseline for env_1000_vars,5.5873,startup,0.02,0.08,,
+env_baseline,1.27.2,3,0.06,0.06,0.06,0.06,0.0,0.06,48.9375,1,1,env,session,plain,300,1,x := k in a loop (same as ctx_for),0.0,startup,0.05,0.01,0.0333,0.0333
+env_baseline,1.28.0,3,1.37,1.33,1.43,1.3767,0.0503,1.32,57.0469,1,1,env,session,plain,300,1,x := k in a loop (same as ctx_for),3.6561,startup,0.06,1.31,4.3667,4.3667
+env_baseline,1.28.0-rust,3,0.97,0.9,1.04,0.97,0.07,0.9,62.7148,1,1,env,session,plain,300,1,x := k in a loop (same as ctx_for),7.2165,startup,0.02,0.95,3.1667,3.1667
+env_msl,1.27.2,3,0.94,0.69,1.01,0.88,0.1682,1.97,341.1914,1,1,env,session,MSL 4.0.0 loaded,300,1,Modelica Standard Library loaded first,19.1166,env_msl_only,0.89,0.05,0.1667,0.1667
+env_msl,1.28.0,3,1.89,1.85,2.06,1.9333,0.1115,2.6,345.3242,1,1,env,session,MSL 4.0.0 loaded,300,1,Modelica Standard Library loaded first,5.7675,env_msl_only,0.73,1.16,3.8667,3.8667
+env_msl,1.28.0-rust,3,1.02,1.01,1.22,1.0833,0.1185,1.0,267.6055,1,1,env,session,MSL 4.0.0 loaded,300,1,Modelica Standard Library loaded first,10.935,env_msl_only,0.16,0.86,2.8667,2.8667
+env_msl_only,1.27.2,3,0.89,0.82,1.06,0.9233,0.1234,1.97,339.3594,1,1,env,session,"MSL 4.0.0 loaded, no loop",0,0,baseline for env_msl,13.3672,startup,0.05,0.84,,
+env_msl_only,1.28.0,3,0.73,0.7,0.84,0.7567,0.0737,1.51,326.7148,1,1,env,session,"MSL 4.0.0 loaded, no loop",0,0,baseline for env_msl,9.7416,startup,0.06,0.67,,
+env_msl_only,1.28.0-rust,3,0.16,0.16,0.18,0.1667,0.0115,0.16,259.6523,1,1,env,session,"MSL 4.0.0 loaded, no loop",0,0,baseline for env_msl,6.9282,startup,0.02,0.14,,
+origin_fill,1.27.2,3,0.14,0.13,0.14,0.1367,0.0058,0.16,58.2852,1,1,origin,data origin,fill,502,4,"r := fill(0.123456789012345, 2, 502);",4.2245,startup,0.05,0.09,0.1793,0.0448
+origin_fill,1.28.0,3,12.79,12.65,13.03,12.8233,0.1922,14.29,58.4961,1,1,origin,data origin,fill,502,4,"r := fill(0.123456789012345, 2, 502);",1.4987,startup,0.06,12.73,25.3586,6.3396
+origin_fill,1.28.0-rust,3,10.16,9.06,11.29,10.17,1.115,9.63,362.7227,1,1,origin,data origin,fill,502,4,"r := fill(0.123456789012345, 2, 502);",10.9639,startup,0.02,10.14,20.1992,5.0498
+origin_linspace,1.27.2,3,0.18,0.16,0.19,0.1767,0.0153,0.21,58.4492,1,1,origin,data origin,linspace,502,4,"r := {linspace(0, 1, 502), linspace(1, 2, 502)};",8.6464,startup,0.05,0.13,0.259,0.0647
+origin_linspace,1.28.0,3,12.14,11.14,14.6,12.6267,1.7806,13.32,58.5469,1,1,origin,data origin,linspace,502,4,"r := {linspace(0, 1, 502), linspace(1, 2, 502)};",14.1019,startup,0.06,12.08,24.0637,6.0159
+origin_linspace,1.28.0-rust,3,10.66,9.65,10.69,10.3333,0.592,10.28,366.0156,1,1,origin,data origin,linspace,502,4,"r := {linspace(0, 1, 502), linspace(1, 2, 502)};",5.7288,startup,0.02,10.64,21.1952,5.2988
+origin_result_file,1.27.2,3,0.14,0.14,0.15,0.1433,0.0058,0.18,58.6719,1,1,origin,data origin,result_file,502,4,"r := readSimulationResult(""/home/user/CRML/benchmarks/omc-performance/data/inputs/real/TemplateOr_verif_ref.mat"", {time, b1_or_b2});",4.028,startup,0.05,0.09,0.1793,0.0448
+origin_result_file,1.28.0,3,12.61,12.61,12.87,12.6967,0.1501,14.23,59.0625,1,1,origin,data origin,result_file,502,4,"r := readSimulationResult(""/home/user/CRML/benchmarks/omc-performance/data/inputs/real/TemplateOr_verif_ref.mat"", {time, b1_or_b2});",1.1823,startup,0.06,12.55,25.0,6.25
+origin_result_file,1.28.0-rust,3,10.41,10.25,10.45,10.37,0.1058,10.03,362.2578,1,1,origin,data origin,result_file,502,4,"r := readSimulationResult(""/home/user/CRML/benchmarks/omc-performance/data/inputs/real/TemplateOr_verif_ref.mat"", {time, b1_or_b2});",1.0205,startup,0.02,10.39,20.6972,5.1743
+real_DecideOver_no_ext-result,1.27.2,3,0.61,0.57,0.63,0.6033,0.0306,0.84,58.7148,1,1,real,signals,6,3012,4,DecideOver_no_ext-result-signals.mos unchanged,5.0636,startup,0.05,0.56,0.1859,0.0465
+real_DecideOver_no_ext-result,1.28.0,3,74.97,69.51,83.36,75.9467,6.9765,82.24,59.1172,1,1,real,signals,6,3012,4,DecideOver_no_ext-result-signals.mos unchanged,9.186,startup,0.06,74.91,24.8705,6.2176
+real_DecideOver_no_ext-result,1.28.0-rust,3,65.63,62.45,71.9,66.66,4.8085,63.24,1926.0078,1,1,real,signals,6,3012,4,DecideOver_no_ext-result-signals.mos unchanged,7.2134,startup,0.02,65.61,21.7829,5.4457
+real_DecideOver_no_ext-result_noloop,1.27.2,3,0.07,0.06,0.07,0.0667,0.0058,0.07,53.6562,1,1,real,signals (no loop),6,0,0,"DecideOver_no_ext-result-signals.mos, only the readSimulationResult calls",8.6603,startup,0.05,0.02,,
+real_DecideOver_no_ext-result_noloop,1.28.0,3,0.06,0.06,0.07,0.0633,0.0058,0.05,48.4727,1,1,real,signals (no loop),6,0,0,"DecideOver_no_ext-result-signals.mos, only the readSimulationResult calls",9.1161,startup,0.06,0.0,,
+real_DecideOver_no_ext-result_noloop,1.28.0-rust,3,0.02,0.02,0.02,0.02,0.0,0.01,47.8789,1,1,real,signals (no loop),6,0,0,"DecideOver_no_ext-result-signals.mos, only the readSimulationResult calls",0.0,startup,0.02,0.0,,
+real_FromUntil_no_ext-result,1.27.2,3,0.26,0.22,0.28,0.2533,0.0306,0.35,58.6484,1,1,real,signals,2,1004,4,FromUntil_no_ext-result-signals.mos unchanged,12.0594,startup,0.05,0.21,0.2092,0.0523
+real_FromUntil_no_ext-result,1.28.0,3,31.4,26.98,32.03,30.1367,2.7518,34.82,59.0391,1,1,real,signals,2,1004,4,FromUntil_no_ext-result-signals.mos unchanged,9.1312,startup,0.06,31.34,31.2151,7.8038
+real_FromUntil_no_ext-result,1.28.0-rust,3,22.29,22.01,27.59,23.9633,3.1439,21.53,723.8945,1,1,real,signals,2,1004,4,FromUntil_no_ext-result-signals.mos unchanged,13.1196,startup,0.02,22.27,22.1813,5.5453
+real_FromUntil_no_ext-result_noloop,1.27.2,3,0.05,0.05,0.06,0.0533,0.0058,0.05,51.0547,1,1,real,signals (no loop),2,0,0,"FromUntil_no_ext-result-signals.mos, only the readSimulationResult calls",10.8253,startup,0.05,0.0,,
+real_FromUntil_no_ext-result_noloop,1.28.0,3,0.06,0.06,0.07,0.0633,0.0058,0.05,47.5156,1,1,real,signals (no loop),2,0,0,"FromUntil_no_ext-result-signals.mos, only the readSimulationResult calls",9.1161,startup,0.06,0.0,,
+real_FromUntil_no_ext-result_noloop,1.28.0-rust,3,0.02,0.02,0.02,0.02,0.0,0.01,47.8516,1,1,real,signals (no loop),2,0,0,"FromUntil_no_ext-result-signals.mos, only the readSimulationResult calls",0.0,startup,0.02,0.0,,
+real_TemplateOr-reference,1.27.2,3,0.15,0.14,0.23,0.1733,0.0493,0.19,58.7422,1,1,real,signals,1,502,4,TemplateOr-reference-signals.mos unchanged,28.4589,startup,0.05,0.1,0.1992,0.0498
+real_TemplateOr-reference,1.28.0,3,12.66,11.83,14.21,12.9,1.208,14.0,59.082,1,1,real,signals,1,502,4,TemplateOr-reference-signals.mos unchanged,9.3645,startup,0.06,12.6,25.0996,6.2749
+real_TemplateOr-reference,1.28.0-rust,3,10.67,9.32,12.25,10.7467,1.4665,10.33,362.1367,1,1,real,signals,1,502,4,TemplateOr-reference-signals.mos unchanged,13.6461,startup,0.02,10.65,21.2151,5.3038
+real_TemplateOr-reference_noloop,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.06,49.9844,1,1,real,signals (no loop),1,0,0,"TemplateOr-reference-signals.mos, only the readSimulationResult calls",9.1161,startup,0.05,0.01,,
+real_TemplateOr-reference_noloop,1.28.0,3,0.05,0.05,0.06,0.0533,0.0058,0.05,47.5664,1,1,real,signals (no loop),1,0,0,"TemplateOr-reference-signals.mos, only the readSimulationResult calls",10.8253,startup,0.06,-0.01,,
+real_TemplateOr-reference_noloop,1.28.0-rust,3,0.02,0.02,0.03,0.0233,0.0058,0.0,47.8359,1,1,real,signals (no loop),1,0,0,"TemplateOr-reference-signals.mos, only the readSimulationResult calls",24.7436,startup,0.02,0.0,,
+scale_r2x502_n1200,1.27.2,3,0.12,0.1,0.15,0.1233,0.0252,0.13,58.3398,1,1,scale,iterations (r 2x502),1200,1200,1,"x := r[1, 1], r = 2 x 502",20.405,startup,0.05,0.07,0.0583,0.0583
+scale_r2x502_n1200,1.28.0,3,10.54,9.16,10.92,10.2067,0.9261,12.64,58.4922,1,1,scale,iterations (r 2x502),1200,1200,1,"x := r[1, 1], r = 2 x 502",9.0739,startup,0.06,10.48,8.7333,8.7333
+scale_r2x502_n1200,1.28.0-rust,3,8.27,7.62,8.5,8.13,0.4564,7.91,425.5625,1,1,scale,iterations (r 2x502),1200,1200,1,"x := r[1, 1], r = 2 x 502",5.6138,startup,0.02,8.25,6.875,6.875
+scale_r2x502_n150,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.07,53.3242,1,1,scale,iterations (r 2x502),150,150,1,"x := r[1, 1], r = 2 x 502",9.1161,startup,0.05,0.01,0.0667,0.0667
+scale_r2x502_n150,1.28.0,3,1.2,1.17,1.23,1.2,0.03,1.4,58.4727,1,1,scale,iterations (r 2x502),150,150,1,"x := r[1, 1], r = 2 x 502",2.5,startup,0.06,1.14,7.6,7.6
+scale_r2x502_n150,1.28.0-rust,3,1.08,0.92,1.21,1.07,0.1453,1.01,105.9648,1,1,scale,iterations (r 2x502),150,150,1,"x := r[1, 1], r = 2 x 502",13.5756,startup,0.02,1.06,7.0667,7.0667
+scale_r2x502_n300,1.27.2,3,0.07,0.07,0.1,0.08,0.0173,0.1,58.3477,1,1,scale,iterations (r 2x502),300,300,1,"x := r[1, 1], r = 2 x 502",21.6506,startup,0.05,0.02,0.0667,0.0667
+scale_r2x502_n300,1.28.0,3,2.33,2.27,2.42,2.34,0.0755,2.75,58.4258,1,1,scale,iterations (r 2x502),300,300,1,"x := r[1, 1], r = 2 x 502",3.2264,startup,0.06,2.27,7.5667,7.5667
+scale_r2x502_n300,1.28.0-rust,3,2.08,1.84,2.3,2.0733,0.2301,1.99,152.0781,1,1,scale,iterations (r 2x502),300,300,1,"x := r[1, 1], r = 2 x 502",11.0967,startup,0.02,2.06,6.8667,6.8667
+scale_r2x502_n600,1.27.2,3,0.09,0.09,0.09,0.09,0.0,0.11,58.3438,1,1,scale,iterations (r 2x502),600,600,1,"x := r[1, 1], r = 2 x 502",0.0,startup,0.05,0.04,0.0667,0.0667
+scale_r2x502_n600,1.28.0,3,4.56,4.33,4.57,4.4867,0.1358,5.32,58.5742,1,1,scale,iterations (r 2x502),600,600,1,"x := r[1, 1], r = 2 x 502",3.0261,startup,0.06,4.5,7.5,7.5
+scale_r2x502_n600,1.28.0-rust,3,4.11,4.08,4.2,4.13,0.0624,3.93,240.543,1,1,scale,iterations (r 2x502),600,600,1,"x := r[1, 1], r = 2 x 502",1.5121,startup,0.02,4.09,6.8167,6.8167
+scale_scalar_n1200,1.27.2,3,0.06,0.05,0.07,0.06,0.01,0.06,49.793,1,1,scale,iterations (scalar k),1200,1200,1,x := k,16.6667,startup,0.05,0.01,0.0083,0.0083
+scale_scalar_n1200,1.28.0,3,6.53,5.12,6.57,6.0733,0.8259,6.33,58.2227,1,1,scale,iterations (scalar k),1200,1200,1,x := k,13.598,startup,0.06,6.47,5.3917,5.3917
+scale_scalar_n1200,1.28.0-rust,3,3.28,3.02,3.45,3.25,0.2166,3.15,61.8594,1,1,scale,iterations (scalar k),1200,1200,1,x := k,6.6635,startup,0.02,3.26,2.7167,2.7167
+scale_scalar_n150,1.27.2,3,0.06,0.05,0.06,0.0567,0.0058,0.05,48.8086,1,1,scale,iterations (scalar k),150,150,1,x := k,10.1885,startup,0.05,0.01,0.0667,0.0667
+scale_scalar_n150,1.28.0,3,0.83,0.71,0.85,0.7967,0.0757,0.8,53.2109,1,1,scale,iterations (scalar k),150,150,1,x := k,9.5044,startup,0.06,0.77,5.1333,5.1333
+scale_scalar_n150,1.28.0-rust,3,0.44,0.43,0.44,0.4367,0.0058,0.41,62.7812,1,1,scale,iterations (scalar k),150,150,1,x := k,1.3222,startup,0.02,0.42,2.8,2.8
+scale_scalar_n300,1.27.2,3,0.06,0.05,0.07,0.06,0.01,0.06,48.9961,1,1,scale,iterations (scalar k),300,300,1,x := k,16.6667,startup,0.05,0.01,0.0333,0.0333
+scale_scalar_n300,1.28.0,3,1.6,1.42,1.65,1.5567,0.121,1.55,57.1289,1,1,scale,iterations (scalar k),300,300,1,x := k,7.771,startup,0.06,1.54,5.1333,5.1333
+scale_scalar_n300,1.28.0-rust,3,0.97,0.86,1.03,0.9533,0.0862,0.9,62.7617,1,1,scale,iterations (scalar k),300,300,1,x := k,9.0437,startup,0.02,0.95,3.1667,3.1667
+scale_scalar_n600,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.06,49.1953,1,1,scale,iterations (scalar k),600,600,1,x := k,9.1161,startup,0.05,0.01,0.0167,0.0167
+scale_scalar_n600,1.28.0,3,2.8,2.78,3.42,3.0,0.3639,2.73,58.1406,1,1,scale,iterations (scalar k),600,600,1,x := k,12.1289,startup,0.06,2.74,4.5667,4.5667
+scale_scalar_n600,1.28.0-rust,3,1.72,1.49,2.02,1.7433,0.2658,1.61,61.8477,1,1,scale,iterations (scalar k),600,600,1,x := k,15.2449,startup,0.02,1.7,2.8333,2.8333
+size_read_r_2x1,1.27.2,3,0.07,0.07,0.07,0.07,0.0,0.08,53.3164,1,1,size,elements in r,2,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1)",0.0,startup,0.05,0.02,0.0667,0.0667
+size_read_r_2x1,1.28.0,3,1.39,1.26,1.4,1.35,0.0781,1.36,58.457,1,1,size,elements in r,2,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1)",5.7854,startup,0.06,1.33,4.4333,4.4333
+size_read_r_2x1,1.28.0-rust,3,1.05,0.97,1.09,1.0367,0.0611,0.99,63.207,1,1,size,elements in r,2,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1)",5.894,startup,0.02,1.03,3.4333,3.4333
+size_read_r_2x10,1.27.2,3,0.09,0.08,0.09,0.0867,0.0058,0.1,53.3164,1,1,size,elements in r,20,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10)",6.6617,startup,0.05,0.04,0.1333,0.1333
+size_read_r_2x10,1.28.0,3,1.47,1.41,1.47,1.45,0.0346,1.4,58.4492,1,1,size,elements in r,20,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10)",2.389,startup,0.06,1.41,4.7,4.7
+size_read_r_2x10,1.28.0-rust,3,1.02,0.94,1.14,1.0333,0.1007,0.97,67.1602,1,1,size,elements in r,20,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10)",9.7417,startup,0.02,1.0,3.3333,3.3333
+size_read_r_2x100,1.27.2,3,0.07,0.07,0.09,0.0767,0.0115,0.09,53.3164,1,1,size,elements in r,200,300,1,"x := r[1, 1] with r = fill(0.5, 2, 100)",15.0613,startup,0.05,0.02,0.0667,0.0667
+size_read_r_2x100,1.28.0,3,1.75,1.6,1.79,1.7133,0.1002,1.84,58.4336,1,1,size,elements in r,200,300,1,"x := r[1, 1] with r = fill(0.5, 2, 100)",5.8463,startup,0.06,1.69,5.6333,5.6333
+size_read_r_2x100,1.28.0-rust,3,1.2,1.18,1.37,1.25,0.1044,1.12,79.2148,1,1,size,elements in r,200,300,1,"x := r[1, 1] with r = fill(0.5, 2, 100)",8.3522,startup,0.02,1.18,3.9333,3.9333
+size_read_r_2x1000,1.27.2,3,0.08,0.06,0.09,0.0767,0.0153,0.09,58.2695,1,1,size,elements in r,2000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1000)",19.9242,startup,0.05,0.03,0.1,0.1
+size_read_r_2x1000,1.28.0,3,3.02,2.71,3.25,2.9933,0.271,3.82,58.5469,1,1,size,elements in r,2000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1000)",9.053,startup,0.06,2.96,9.8667,9.8667
+size_read_r_2x1000,1.28.0-rust,3,3.24,3.01,3.36,3.2033,0.1779,3.15,241.207,1,1,size,elements in r,2000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 1000)",5.5523,startup,0.02,3.22,10.7333,10.7333
+size_read_r_2x10000,1.27.2,3,0.09,0.08,0.1,0.09,0.01,0.1,58.6016,1,1,size,elements in r,20000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10000)",11.1111,startup,0.05,0.04,0.1333,0.1333
+size_read_r_2x10000,1.28.0,3,21.99,17.72,22.88,20.8633,2.7583,32.04,90.1992,1,1,size,elements in r,20000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10000)",13.221,startup,0.06,21.93,73.1,73.1
+size_read_r_2x10000,1.28.0-rust,3,44.97,42.84,51.37,46.3933,4.4396,43.38,1865.8086,1,1,size,elements in r,20000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 10000)",9.5694,startup,0.02,44.95,149.8333,149.8333
+size_read_r_2x5000,1.27.2,3,0.12,0.09,0.12,0.11,0.0173,0.11,58.543,1,1,size,elements in r,10000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 5000)",15.7459,startup,0.05,0.07,0.2333,0.2333
+size_read_r_2x5000,1.28.0,3,10.45,8.57,10.71,9.91,1.1677,13.45,75.9062,1,1,size,elements in r,10000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 5000)",11.7834,startup,0.06,10.39,34.6333,34.6333
+size_read_r_2x5000,1.28.0-rust,3,15.24,13.78,17.73,15.5833,1.9973,14.94,961.625,1,1,size,elements in r,10000,300,1,"x := r[1, 1] with r = fill(0.5, 2, 5000)",12.8166,startup,0.02,15.22,50.7333,50.7333
+size_setup_only_2x10000,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.06,52.4531,1,1,size,elements in r (no loop),20000,0,0,"baseline: create r = fill(0.5, 2, 10000), no loop",9.1161,startup,0.05,0.01,,
+size_setup_only_2x10000,1.28.0,3,0.06,0.06,0.06,0.06,0.0,0.05,48.6133,1,1,size,elements in r (no loop),20000,0,0,"baseline: create r = fill(0.5, 2, 10000), no loop",0.0,startup,0.06,0.0,,
+size_setup_only_2x10000,1.28.0-rust,3,0.02,0.02,0.03,0.0233,0.0058,0.01,51.3828,1,1,size,elements in r (no loop),20000,0,0,"baseline: create r = fill(0.5, 2, 10000), no loop",24.7436,startup,0.02,0.0,,
+size_sizeof_r_2x10000,1.27.2,3,0.11,0.11,0.13,0.1167,0.0115,0.14,58.8125,1,1,size,elements in r (size()),20000,300,1,"x := size(r, 2) with r = fill(0.5, 2, 10000)",9.8974,startup,0.05,0.06,0.2,0.2
+size_sizeof_r_2x10000,1.28.0,3,16.26,16.06,17.27,16.53,0.6486,23.04,89.9922,1,1,size,elements in r (size()),20000,300,1,"x := size(r, 2) with r = fill(0.5, 2, 10000)",3.9239,startup,0.06,16.2,54.0,54.0
+size_sizeof_r_2x10000,1.28.0-rust,3,17.6,17.59,21.42,18.87,2.2084,17.43,81.1641,1,1,size,elements in r (size()),20000,300,1,"x := size(r, 2) with r = fill(0.5, 2, 10000)",11.7031,startup,0.02,17.58,58.6,58.6
+size_unread_r_2x10000,1.27.2,3,0.06,0.06,0.07,0.0633,0.0058,0.06,52.9844,1,1,size,elements in r (not read),20000,300,1,"x := k while r = fill(0.5, 2, 10000) exists but is not read",9.1161,startup,0.05,0.01,0.0333,0.0333
+size_unread_r_2x10000,1.28.0,3,1.46,1.43,1.63,1.5067,0.1079,1.42,58.6758,1,1,size,elements in r (not read),20000,300,1,"x := k while r = fill(0.5, 2, 10000) exists but is not read",7.1587,startup,0.06,1.4,4.6667,4.6667
+size_unread_r_2x10000,1.28.0-rust,3,0.88,0.87,0.89,0.88,0.01,0.85,69.2148,1,1,size,elements in r (not read),20000,300,1,"x := k while r = fill(0.5, 2, 10000) exists but is not read",1.1364,startup,0.02,0.86,2.8667,2.8667
+startup,1.27.2,3,0.05,0.05,0.07,0.0567,0.0115,0.04,48.4453,1,1,base,none,,0,0,"omc start, print, exit",20.3771,startup,0.05,0.0,,
+startup,1.28.0,3,0.06,0.05,0.06,0.0567,0.0058,0.04,46.2969,1,1,base,none,,0,0,"omc start, print, exit",10.1885,startup,0.06,0.0,,
+startup,1.28.0-rust,3,0.02,0.01,0.03,0.02,0.01,0.01,44.8789,1,1,base,none,,0,0,"omc start, print, exit",50.0,startup,0.02,0.0,,
+type_Boolean_2x5000,1.27.2,3,0.1,0.1,0.1,0.1,0.0,0.11,58.3438,1,1,type,element type,Boolean,300,1,"x := a[1, 1] with a = fill(true, 2, 5000)",0.0,startup,0.05,0.05,0.1667,0.1667
+type_Boolean_2x5000,1.28.0,3,8.03,7.42,9.28,8.2433,0.9482,9.55,75.0234,1,1,type,element type,Boolean,300,1,"x := a[1, 1] with a = fill(true, 2, 5000)",11.5023,startup,0.06,7.97,26.5667,26.5667
+type_Boolean_2x5000,1.28.0-rust,3,19.51,16.81,20.93,19.0833,2.0929,18.67,959.5352,1,1,type,element type,Boolean,300,1,"x := a[1, 1] with a = fill(true, 2, 5000)",10.967,startup,0.02,19.49,64.9667,64.9667
+type_Integer_2x5000,1.27.2,3,0.1,0.1,0.1,0.1,0.0,0.11,58.3242,1,1,type,element type,Integer,300,1,"x := a[1, 1] with a = fill(1, 2, 5000)",0.0,startup,0.05,0.05,0.1667,0.1667
+type_Integer_2x5000,1.28.0,3,7.42,6.61,10.45,8.16,2.0241,8.72,75.043,1,1,type,element type,Integer,300,1,"x := a[1, 1] with a = fill(1, 2, 5000)",24.8055,startup,0.06,7.36,24.5333,24.5333
+type_Integer_2x5000,1.28.0-rust,3,18.82,15.14,20.4,18.12,2.699,18.09,960.8281,1,1,type,element type,Integer,300,1,"x := a[1, 1] with a = fill(1, 2, 5000)",14.8949,startup,0.02,18.8,62.6667,62.6667
+type_Real_2x5000,1.27.2,3,0.09,0.08,0.09,0.0867,0.0058,0.09,58.3945,1,1,type,element type,Real,300,1,"x := a[1, 1] with a = fill(0.5, 2, 5000)",6.6617,startup,0.05,0.04,0.1333,0.1333
+type_Real_2x5000,1.28.0,3,11.42,8.97,11.67,10.6867,1.4919,14.67,75.918,1,1,type,element type,Real,300,1,"x := a[1, 1] with a = fill(0.5, 2, 5000)",13.9606,startup,0.06,11.36,37.8667,37.8667
+type_Real_2x5000,1.28.0-rust,3,16.63,15.96,18.02,16.87,1.0508,15.65,961.7188,1,1,type,element type,Real,300,1,"x := a[1, 1] with a = fill(0.5, 2, 5000)",6.2286,startup,0.02,16.61,55.3667,55.3667
+type_String_2x5000,1.27.2,3,0.1,0.09,0.1,0.0967,0.0058,0.12,58.4531,1,1,type,element type,String,300,1,"x := a[1, 1] with a = fill(""a"", 2, 5000)",5.9726,startup,0.05,0.05,0.1667,0.1667
+type_String_2x5000,1.28.0,3,8.41,7.69,9.5,8.5333,0.9113,10.2,75.7539,1,1,type,element type,String,300,1,"x := a[1, 1] with a = fill(""a"", 2, 5000)",10.6791,startup,0.06,8.35,27.8333,27.8333
+type_String_2x5000,1.28.0-rust,3,16.24,15.58,17.91,16.5767,1.2009,15.84,1053.6797,1,1,type,element type,String,300,1,"x := a[1, 1] with a = fill(""a"", 2, 5000)",7.2447,startup,0.02,16.22,54.0667,54.0667

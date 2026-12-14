@@ -1,0 +1,4 @@
+version,ms_per_read_fixed,us_per_element,r_squared,points
+1.27.2,0.101,0.0039,0.2561,6
+1.28.0,3.915,3.379,0.9962,6
+1.28.0-rust,-0.87,7.0518,0.9703,6

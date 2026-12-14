@@ -45,7 +45,7 @@ def hbars(ax, table, rows, labels, value, fmt=lambda v: f"{v:.2f}" if abs(v) < 1
     """Grouped horizontal bars, one group per row, one bar per version."""
     y = np.arange(len(rows))[::-1]
     h = 0.8 / len(VERSIONS)
-    xmax = table[value].max()
+    xmax = table[table.variant.isin(rows)][value].max()
     for i, v in enumerate(VERSIONS):
         sub = table[table.version == v].set_index("variant").reindex(rows)
         pos = y + 0.4 - h * (i + 0.5)
@@ -130,7 +130,7 @@ def main():
     hbars(ax, s, rows, labels, "ms_per_iteration")
     ax.set_xlabel("ms per loop iteration (300 iterations; median of 3, minus omc startup)")
     ax.set_title("Loop body: only reads of variables cost time in 1.28", loc="left", color=TEXT)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper right")
     save(fig, "deep_d1_loop_body")
 
     # --- Figure D2: cost of a read vs size of the variable read -----------------------
@@ -148,6 +148,8 @@ def main():
     ax.set_xlabel("elements in r (r = fill(0.5, 2, N))")
     ax.set_ylabel("ms per iteration (one read of r)")
     ax.set_title("Cost of reading r[1, 1] grows with the size of r", loc="left", color=TEXT)
+    ax.text(0.97, 0.40, "1.27.2 values are at the 10 ms\ntimer resolution (300 iterations)", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=7.5, color=TEXT2)
     ax.legend(loc="upper left", fontsize=8)
     save(fig, "deep_d2_read_cost_vs_size")
 
@@ -207,7 +209,7 @@ def main():
     hbars(ax, real, rows, labels, "median_s")
     ax.set_xlabel("wall time, s (median of 3)")
     ax.set_title("Real scripts from the suite: the loops take the time", loc="left", color=TEXT)
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper right")
     save(fig, "deep_d6_real_scripts")
 
 
