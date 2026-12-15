@@ -1,0 +1,250 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/CRMLVerification.mo");
+if not ok then print(getErrorString() + "\n"); exit(1); end if;
+resultFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/TemplateOr_no_ext_res.mat";
+referenceFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/TemplateOr_no_ext_ref.mat";
+resultNames := readSimulationResultVars(resultFile);
+referenceNames := readSimulationResultVars(referenceFile);
+if size(resultNames, 1) == 0 or size(referenceNames, 1) == 0 then print(getErrorString() + "\n"); exit(1); end if;
+tolerance := 0.0014;
+
+// b_true
+if not CRMLVerification.contains(referenceNames, "b_true") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_true") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_true});
+  expected := readSimulationResult(referenceFile, {time, b_true});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 1 " + verdict + "\n");
+
+// b_false
+if not CRMLVerification.contains(referenceNames, "b_false") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_false") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_false});
+  expected := readSimulationResult(referenceFile, {time, b_false});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 2 " + verdict + "\n");
+
+// b_undecided
+if not CRMLVerification.contains(referenceNames, "b_undecided") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undecided") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undecided});
+  expected := readSimulationResult(referenceFile, {time, b_undecided});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 3 " + verdict + "\n");
+
+// b_undefined
+if not CRMLVerification.contains(referenceNames, "b_undefined") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undefined") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undefined});
+  expected := readSimulationResult(referenceFile, {time, b_undefined});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 4 " + verdict + "\n");
+
+// b_true_or_true
+if not CRMLVerification.contains(referenceNames, "b_true_or_true") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_true_or_true") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_true_or_true});
+  expected := readSimulationResult(referenceFile, {time, b_true_or_true});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 5 " + verdict + "\n");
+
+// b_true_or_false
+if not CRMLVerification.contains(referenceNames, "b_true_or_false") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_true_or_false") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_true_or_false});
+  expected := readSimulationResult(referenceFile, {time, b_true_or_false});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 6 " + verdict + "\n");
+
+// b_true_or_undecided
+if not CRMLVerification.contains(referenceNames, "b_true_or_undecided") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_true_or_undecided") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_true_or_undecided});
+  expected := readSimulationResult(referenceFile, {time, b_true_or_undecided});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 7 " + verdict + "\n");
+
+// b_true_or_undefined
+if not CRMLVerification.contains(referenceNames, "b_true_or_undefined") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_true_or_undefined") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_true_or_undefined});
+  expected := readSimulationResult(referenceFile, {time, b_true_or_undefined});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 8 " + verdict + "\n");
+
+// b_false_or_true
+if not CRMLVerification.contains(referenceNames, "b_false_or_true") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_false_or_true") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_false_or_true});
+  expected := readSimulationResult(referenceFile, {time, b_false_or_true});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 9 " + verdict + "\n");
+
+// b_false_or_false
+if not CRMLVerification.contains(referenceNames, "b_false_or_false") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_false_or_false") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_false_or_false});
+  expected := readSimulationResult(referenceFile, {time, b_false_or_false});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 10 " + verdict + "\n");
+
+// b_false_or_undecided
+if not CRMLVerification.contains(referenceNames, "b_false_or_undecided") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_false_or_undecided") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_false_or_undecided});
+  expected := readSimulationResult(referenceFile, {time, b_false_or_undecided});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 11 " + verdict + "\n");
+
+// b_false_or_undefined
+if not CRMLVerification.contains(referenceNames, "b_false_or_undefined") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_false_or_undefined") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_false_or_undefined});
+  expected := readSimulationResult(referenceFile, {time, b_false_or_undefined});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 12 " + verdict + "\n");
+
+// b_undecided_or_true
+if not CRMLVerification.contains(referenceNames, "b_undecided_or_true") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undecided_or_true") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undecided_or_true});
+  expected := readSimulationResult(referenceFile, {time, b_undecided_or_true});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 13 " + verdict + "\n");
+
+// b_undecided_or_false
+if not CRMLVerification.contains(referenceNames, "b_undecided_or_false") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undecided_or_false") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undecided_or_false});
+  expected := readSimulationResult(referenceFile, {time, b_undecided_or_false});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 14 " + verdict + "\n");
+
+// b_undecided_or_undecided
+if not CRMLVerification.contains(referenceNames, "b_undecided_or_undecided") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undecided_or_undecided") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undecided_or_undecided});
+  expected := readSimulationResult(referenceFile, {time, b_undecided_or_undecided});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 15 " + verdict + "\n");
+
+// b_undecided_or_undefined
+if not CRMLVerification.contains(referenceNames, "b_undecided_or_undefined") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undecided_or_undefined") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undecided_or_undefined});
+  expected := readSimulationResult(referenceFile, {time, b_undecided_or_undefined});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 16 " + verdict + "\n");
+
+// b_undefined_or_true
+if not CRMLVerification.contains(referenceNames, "b_undefined_or_true") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undefined_or_true") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undefined_or_true});
+  expected := readSimulationResult(referenceFile, {time, b_undefined_or_true});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 17 " + verdict + "\n");
+
+// b_undefined_or_false
+if not CRMLVerification.contains(referenceNames, "b_undefined_or_false") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undefined_or_false") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undefined_or_false});
+  expected := readSimulationResult(referenceFile, {time, b_undefined_or_false});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 18 " + verdict + "\n");
+
+// b_undefined_or_undecided
+if not CRMLVerification.contains(referenceNames, "b_undefined_or_undecided") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undefined_or_undecided") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undefined_or_undecided});
+  expected := readSimulationResult(referenceFile, {time, b_undefined_or_undecided});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 19 " + verdict + "\n");
+
+// b_undefined_or_undefined
+if not CRMLVerification.contains(referenceNames, "b_undefined_or_undefined") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_undefined_or_undefined") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_undefined_or_undefined});
+  expected := readSimulationResult(referenceFile, {time, b_undefined_or_undefined});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 20 " + verdict + "\n");
+print("@@END\n" + getErrorString() + "\n");

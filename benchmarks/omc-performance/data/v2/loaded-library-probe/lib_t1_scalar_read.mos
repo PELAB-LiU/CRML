@@ -1,0 +1,11 @@
+// T1 (measured): 500 reads of a scalar script variable.
+// Compare with t1_scalar_control.mos, which is identical except that it reads no variable.
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/CRMLVerification.mo");
+k := 1;
+x := 0;
+for j in 1:500 loop
+  x := k;
+end for;
+print("x = " + String(x) + "\n");
+print("@@END " + getErrorString() + "\n");

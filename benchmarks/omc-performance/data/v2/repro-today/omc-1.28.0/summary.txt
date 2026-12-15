@@ -1,0 +1,8 @@
+== summary (omc-1.28.0)
+T1  FAIL extra time per scalar variable read: 4.926 ms (limit 0.5 ms)
+T2  FAIL extra time per read of a 2 x 10000 array vs a 2 x 1 array: 85.450 ms (limit 0.5 ms)
+T3  FAIL extra time per printed sample: 28.492 ms (limit 2.0 ms); output equals expected: yes
+T4  FAIL variable named like a library: loaded classes before = 0, after = 1
+T5  PASS class reference ReproLib.c auto-loads ReproLib (absent in 1.27.2, expected to fail there)
+T6  PASS script variables resolve correctly (variable named like a loaded class, loop iterator, array element)
+details: /home/user/CRML/benchmarks/omc-performance/data/v2/repro-today/omc-1.28.0

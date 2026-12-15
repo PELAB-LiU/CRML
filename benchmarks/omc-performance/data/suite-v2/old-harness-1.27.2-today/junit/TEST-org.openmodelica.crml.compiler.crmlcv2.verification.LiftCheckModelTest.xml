@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-15T16:12:22.832Z" hostname="vm" time="8.151">
+  <properties/>
+  <testcase name="[1] lifting/LiftClockBlock_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="1.651"/>
+  <testcase name="[2] lifting/LiftOneAxis_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="0.927"/>
+  <testcase name="[3] lifting/LiftTwoAxes_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="0.839"/>
+  <testcase name="checkOverNoExt()" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="4.727"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

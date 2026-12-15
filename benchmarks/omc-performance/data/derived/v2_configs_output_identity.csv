@@ -1,0 +1,17 @@
+variant,ok_runs,distinct_outputs
+real_DecideOver,18,1
+real_Id_no_ext,18,1
+real_TemplateOr_no_ext,18,1
+real_TemplateOr_no_ext_header,18,1
+v2_create_100,18,1
+v2_create_1000,18,1
+v2_create_10000,18,1
+v2_load_only,18,1
+v2_steps_100,18,1
+v2_steps_1000,18,1
+v2_steps_10000,18,1
+v2_traj_100,6,1
+v2_traj_1000,6,1
+v2_traj_10000,6,1
+v2_traj_1000_in_function,6,1
+v2_traj_1000_x10,6,1

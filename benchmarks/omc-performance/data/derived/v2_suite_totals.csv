@@ -1,0 +1,7 @@
+harness,version,repo_commit,gradle_wall_min,omc_invocations,omc_wall_min,killed,max_single_s,tests,passed,failed,skipped,min_check,min_simulate,min_reference interval,min_signal names (old),min_signal scripts (old),min_verify.mos (new),min_other
+old,1.27.2,cf03172f,3.43,416,3.19,0,6.3,198,98,97,3,0.84,1.41,0.04,0.12,0.77,0.0,0.0
+old,1.28.0,cf03172f,70.44,315,70.24,0,263.3,198,78,120,0,0.64,0.51,0.03,0.21,68.85,0.0,0.0
+old,1.28.0-rust,09de8624,61.36,315,61.16,0,245.0,198,78,120,0,0.23,0.38,0.01,0.13,60.4,0.0,0.0
+new,1.27.2,e2639650,3.29,320,3.03,0,8.1,203,103,97,3,1.07,1.73,0.05,0.0,0.0,0.16,0.01
+new,1.28.0,e2639650,1.85,261,1.64,0,2.2,203,82,121,0,0.75,0.64,0.03,0.0,0.0,0.2,0.01
+new,1.28.0-rust,e2639650,1.28,261,1.06,0,3.2,203,82,121,0,0.34,0.54,0.02,0.0,0.0,0.17,0.0

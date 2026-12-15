@@ -1,0 +1,3 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/CRMLVerification.mo");
+print("\n@@END\n" + getErrorString() + "\n");

@@ -7,11 +7,13 @@
 #   data/suite/<label>/workdirs.tar.gz       the generated scripts, models and logs
 #
 # Usage: run-suite.sh <label> <path to real omc>
+# Optional: CRML_REPO=<checkout to run> (default: the checkout holding this script),
+#           SUITE_OUT=<output directory> (default: data/suite/<label>).
 set -euo pipefail
 LABEL=$1; REAL=$2
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-REPO=$(cd "$HERE/../.." && pwd)
-OUT=$HERE/data/suite/$LABEL
+REPO=${CRML_REPO:-$(cd "$HERE/../.." && pwd)}
+OUT=${SUITE_OUT:-$HERE/data/suite/$LABEL}
 BIN=$(mktemp -d)
 cp "$HERE/scripts/omc-shim.sh" "$BIN/omc"; chmod +x "$BIN/omc"
 rm -rf "$OUT"; mkdir -p "$OUT"

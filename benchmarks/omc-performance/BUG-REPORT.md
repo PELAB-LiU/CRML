@@ -99,6 +99,14 @@ The harness kills omc after 300 s, so on a slower machine the longest scripts
 could time out, making tests fail instead of only running slowly. On a second
 (developer) machine the suite takes ~7 min with 1.27.2 and ~55 min with 1.28.0.
 
+**Update (CRML `elephant` `e263965`).** CRML has since moved the signal
+comparison into Modelica functions called once per check from one
+`verify.mos` per case. With that harness the suite on 1.28.0 is no slower than
+on 1.27.2 (0.80× like for like), but `verify.mos` itself is still 1.8× slower
+than on 1.27.2, entirely because of cause (1): each check reads 8 script
+variables. See [NEW-HARNESS.md](NEW-HARNESS.md). The bug is unchanged; the
+CRML harness now avoids most of its cost.
+
 ## Where it happens
 
 Line numbers for `e970447` (1.28.0); on `master` `2216b5b9` the same code is at

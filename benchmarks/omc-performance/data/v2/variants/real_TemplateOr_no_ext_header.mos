@@ -1,0 +1,10 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/CRMLVerification.mo");
+if not ok then print(getErrorString() + "\n"); exit(1); end if;
+resultFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/TemplateOr_no_ext_res.mat";
+referenceFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/TemplateOr_no_ext/TemplateOr_no_ext_ref.mat";
+resultNames := readSimulationResultVars(resultFile);
+referenceNames := readSimulationResultVars(referenceFile);
+if size(resultNames, 1) == 0 or size(referenceNames, 1) == 0 then print(getErrorString() + "\n"); exit(1); end if;
+tolerance := 0.0014;
+print("\n@@END\n" + getErrorString() + "\n");

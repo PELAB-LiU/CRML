@@ -1,0 +1,7 @@
+label	version	env	flags
+1.27.2 default	1.27.2	-	-
+1.28.0 default	1.28.0	-	-
+1.28.0 no-autoload	1.28.0	-	--loadMissingLibraries=false
+1.28.0 old-scripting	1.28.0	-	-d=-nfScripting
+1.28.0-rust default	1.28.0-rust	-	-
+1.28.0-rust no-autoload	1.28.0-rust	-	--loadMissingLibraries=false

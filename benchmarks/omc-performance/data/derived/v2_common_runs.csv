@@ -1,0 +1,23 @@
+harness,version,stages,runs,cases,wall_s_1.27.2,wall_s_new,ratio
+old,1.28.0,all stages,315,162,133.4,4214.6,31.59
+old,1.28.0,check,163,162,50.7,38.7,0.76
+old,1.28.0,simulate,42,42,41.2,30.5,0.74
+old,1.28.0,reference interval,24,24,1.4,1.6,1.12
+old,1.28.0,signal names (old),48,24,3.1,12.6,4.06
+old,1.28.0,signal scripts (old),38,19,37.1,4131.3,111.42
+old,1.28.0-rust,all stages,315,162,133.4,3669.4,27.5
+old,1.28.0-rust,check,163,162,50.7,14.1,0.28
+old,1.28.0-rust,simulate,42,42,41.2,22.8,0.55
+old,1.28.0-rust,reference interval,24,24,1.4,0.6,0.44
+old,1.28.0-rust,signal names (old),48,24,3.1,7.9,2.55
+old,1.28.0-rust,signal scripts (old),38,19,37.1,3624.0,97.73
+new,1.28.0,all stages,253,162,122.7,97.9,0.8
+new,1.28.0,check,163,162,64.2,45.3,0.71
+new,1.28.0,simulate,42,42,50.1,38.6,0.77
+new,1.28.0,reference interval,24,24,1.7,1.9,1.16
+new,1.28.0,verify.mos (new),24,24,6.7,12.1,1.8
+new,1.28.0-rust,all stages,253,162,122.7,63.3,0.52
+new,1.28.0-rust,check,163,162,64.2,20.2,0.32
+new,1.28.0-rust,simulate,42,42,50.1,32.1,0.64
+new,1.28.0-rust,reference interval,24,24,1.7,0.9,0.54
+new,1.28.0-rust,verify.mos (new),24,24,6.7,10.0,1.49

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" tests="4" skipped="0" failures="2" errors="0" timestamp="2026-12-15T16:06:47.846Z" hostname="vm" time="4.847">
+  <properties/>
+  <testcase name="[1] lifting/LiftClockBlock_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="1.259">
+    <failure message="org.opentest4j.AssertionFailedError: check failed: [/tmp/claude-0/s/425408277887/scratchpad/crml-new/submodules/compiler/build/resources/main/modelica_libraries/CRMLtoModelica.mo:175:10-175:85:writable] Error: In relation time == op_has_become_true_1.c1_init.clock.ticks[op_has_become_true_1.c1_init.clock.counter], == on Real operands is not allowed in non-function contexts. Use --allowNonStandardModelica=realEquality to ignore this error. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: check failed: [/tmp/claude-0/s/425408277887/scratchpad/crml-new/submodules/compiler/build/resources/main/modelica_libraries/CRMLtoModelica.mo:175:10-175:85:writable] Error: In relation time == op_has_become_true_1.c1_init.clock.ticks[op_has_become_true_1.c1_init.clock.counter], == on Real operands is not allowed in non-function contexts. Use --allowNonStandardModelica=realEquality to ignore this error. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.MonitorTest.checked(MonitorTest.java:111)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.engine.Evaluator.run(Evaluator.java:34)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.MonitorTest.verify(MonitorTest.java:82)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base@21.0.13.1/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base@21.0.13.1/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base@21.0.13.1/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base@21.0.13.1/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base@21.0.13.1/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="[2] lifting/LiftOneAxis_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="2.433"/>
+  <testcase name="[3] lifting/LiftTwoAxes_no_ext.crml" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="0.935"/>
+  <testcase name="checkOverNoExt()" classname="org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest" time="0.213">
+    <failure message="org.opentest4j.AssertionFailedError: check failed: [/tmp/claude-0/s/425408277887/scratchpad/crml-new/submodules/compiler/build/resources/main/modelica_libraries/CRMLtoModelica.mo:175:10-175:85:writable] Error: In relation time == c1_init.clock.ticks[c1_init.clock.counter], == on Real operands is not allowed in non-function contexts. Use --allowNonStandardModelica=realEquality to ignore this error. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: check failed: [/tmp/claude-0/s/425408277887/scratchpad/crml-new/submodules/compiler/build/resources/main/modelica_libraries/CRMLtoModelica.mo:175:10-175:85:writable] Error: In relation time == c1_init.clock.ticks[c1_init.clock.counter], == on Real operands is not allowed in non-function contexts. Use --allowNonStandardModelica=realEquality to ignore this error. ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.MonitorTest.checked(MonitorTest.java:111)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.engine.Evaluator.run(Evaluator.java:34)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.MonitorTest.verify(MonitorTest.java:82)
+	at app//org.openmodelica.crml.compiler.crmlcv2.verification.LiftCheckModelTest.checkOverNoExt(LiftCheckModelTest.java:73)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

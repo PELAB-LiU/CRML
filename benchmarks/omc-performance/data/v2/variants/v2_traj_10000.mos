@@ -1,0 +1,7 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/CRMLVerification.mo");
+a := {linspace(0, 1, 10000), linspace(0, 2, 10000)};
+e := {linspace(0, 1, 10000), linspace(0, 2, 10000)};
+v := CRMLVerification.trajectory(a, e, 1e-9);
+print(v);
+print("\n@@END\n" + getErrorString() + "\n");

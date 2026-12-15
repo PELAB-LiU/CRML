@@ -1,0 +1,14 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/CRMLVerification.mo");
+loadString("
+function TrajCaller
+  input Integer n;
+  output String v;
+protected
+  Real a[2, n] = {linspace(0, 1, n), linspace(0, 2, n)};
+algorithm
+  v := CRMLVerification.trajectory(a, a, 1e-9);
+end TrajCaller;");
+v := TrajCaller(1000);
+print(v);
+print("\n@@END\n" + getErrorString() + "\n");

@@ -1,0 +1,22 @@
+echo(false);
+ok := loadFile("/home/user/CRML/benchmarks/omc-performance/data/v2/cases/DecideOver/CRMLVerification.mo");
+if not ok then print(getErrorString() + "\n"); exit(1); end if;
+resultFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/DecideOver/DecideOver_verif_res.mat";
+referenceFile := "/home/user/CRML/benchmarks/omc-performance/data/v2/cases/DecideOver/DecideOver_verif_ref.mat";
+resultNames := readSimulationResultVars(resultFile);
+referenceNames := readSimulationResultVars(referenceFile);
+if size(resultNames, 1) == 0 or size(referenceNames, 1) == 0 then print(getErrorString() + "\n"); exit(1); end if;
+tolerance := 0.0014;
+
+// b_decide_over
+if not CRMLVerification.contains(referenceNames, "b_decide_over") then
+  verdict := "NOT_IN_REFERENCE";
+elseif not CRMLVerification.contains(resultNames, "b_decide_over") then
+  verdict := "MISSING";
+else
+  actual := readSimulationResult(resultFile, {time, b_decide_over});
+  expected := readSimulationResult(referenceFile, {time, b_decide_over});
+  verdict := CRMLVerification.steps(actual, expected, tolerance);
+end if;
+print("@@CHECK 1 " + verdict + "\n");
+print("@@END\n" + getErrorString() + "\n");

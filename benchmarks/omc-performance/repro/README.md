@@ -75,6 +75,10 @@ Limits: T1 < 0.5 ms, T2 < 0.5 ms, T3 < 2 ms. Times are medians of 3 rounds; valu
   (cause not investigated); that is still more than 100× the limit.
 - Exit status 1 in `runs.tsv` occurs only for T5 on configurations without the
   auto-load feature (the script stops at the unknown class).
+- **The T2 magnitude depends on the machine.** On a second machine two days
+  later, T2 measured 85 ms per read on 1.28.0 and 164 ms on 1.28.0-rust (T1:
+  4.9 and 2.8 ms), with consistent rounds (`../data/v2/repro-today/`). Both are
+  still far above the limit; the verdicts are the same.
 - A whole run of the package took 57–62 s on the affected default builds and
   about 2 s on the unaffected ones (3 rounds).
 
