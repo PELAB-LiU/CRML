@@ -1,0 +1,4 @@
+version,verify_cases,verify_baseline_s,verify_fix_s,verify_speedup,median_case_ratio_fix_to_baseline,omc_total_baseline_s,omc_total_fix_s,tests_changed,verify_logs,identical_verify_output_paths_normalized,identical_check_lines,failed_baseline,failed_fix
+1.27.2,39,8.86,6.99,1.27,0.78,165.8,161.7,0,39,39,39,97,97
+1.28.0,24,11.22,3.41,3.29,0.44,97.5,90.6,1,24,24,24,121,120
+1.28.0-rust,24,8.33,2.25,3.7,0.43,52.0,48.3,1,24,24,24,121,120

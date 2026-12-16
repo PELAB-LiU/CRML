@@ -4,7 +4,7 @@ Benchmark of `./gradlew :compiler:verificationTest` (CRML branch `elephant`,
 commit `cf03172`) with three OpenModelica compilers. All numbers come from the
 raw data in `data/`. The scripts in `scripts/` regenerate every table and figure.
 
-Follow-ups: [DEEP-DIVE.md](DEEP-DIVE.md) isolates the slow operation inside the script; [SOURCE.md](SOURCE.md) locates it in the OpenModelica source; [BUG-REPORT.md](BUG-REPORT.md) is the bug report, with a minimal reproduction and regression test in [repro/](repro/README.md). [NEW-HARNESS.md](NEW-HARNESS.md) measures the newer harness (`elephant` `e263965`, comparison in `verify.mos`): it no longer shows the regression.
+Follow-ups: [DEEP-DIVE.md](DEEP-DIVE.md) isolates the slow operation inside the script; [SOURCE.md](SOURCE.md) locates it in the OpenModelica source; [BUG-REPORT.md](BUG-REPORT.md) is the bug report, with a minimal reproduction and regression test in [repro/](repro/README.md). [NEW-HARNESS.md](NEW-HARNESS.md) measures the newer harness (`elephant` `e263965`, comparison in `verify.mos`): it no longer shows the regression. [FIX-PROPOSAL.md](FIX-PROPOSAL.md) suggests a patch for that harness's `verify.mos` that avoids the slow script-variable reads, with measurements.
 
 Scope: this localizes **where** the time goes. It does not explain **why** inside
 OpenModelica, and it proposes no fix.
@@ -240,3 +240,4 @@ python3 benchmarks/omc-performance/scripts/micro/make-variants.py benchmarks/omc
 | `repro/` | self-contained reproduction and regression test (`run-repro.sh`), with results for 7 configurations |
 | `figures/repro_r1_tests.*`, `scripts/repro/summarize-repro.py` | figure and summary of the reproduction runs |
 | `NEW-HARNESS.md`, `data/suite-v2/`, `data/v2/`, `scripts/v2/`, `figures/v2_*` | the newer harness: suite runs, experiment, analysis and figures |
+| `FIX-PROPOSAL.md`, `fix/`, `data/suite-fix/`, `scripts/fix/`, `figures/fix_*` | suggested `verify.mos` fix: patch, suite runs, repeated runs, analysis and figure |

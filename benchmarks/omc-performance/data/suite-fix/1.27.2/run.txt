@@ -1,0 +1,8 @@
+label: 1.27.2
+omc: /usr/local/bin/omc-1.27.2
+omc --version: OpenModelica 1.27.2
+repo commit: e26396500f9ea00a80b6b385bcd9802b229bd330
+host: 4 CPUs, Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB
+start: 2026-12-16T08:00:12Z
+end: 2026-12-16T08:03:08Z
+gradle wall s: 176.486198720

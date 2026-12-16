@@ -1,0 +1,550 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40661 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+> Task :language:generateGrammarSource UP-TO-DATE
+> Task :model:generateXtext UP-TO-DATE
+> Task :model:compileJava UP-TO-DATE
+> Task :language:compileJava UP-TO-DATE
+> Task :modelica:generateXtext UP-TO-DATE
+> Task :modelica:compileJava UP-TO-DATE
+> Task :util:generateGrammarSource NO-SOURCE
+> Task :util:compileJava UP-TO-DATE
+> Task :compiler:compileJava UP-TO-DATE
+> Task :compiler:processResources UP-TO-DATE
+> Task :compiler:classes UP-TO-DATE
+> Task :test-resources:compileJava UP-TO-DATE
+> Task :test-resources:processResources UP-TO-DATE
+> Task :test-resources:classes UP-TO-DATE
+> Task :test-resources:jar UP-TO-DATE
+> Task :util-test:compileJava UP-TO-DATE
+> Task :util-test:processResources UP-TO-DATE
+> Task :util-test:classes UP-TO-DATE
+> Task :util-test:jar UP-TO-DATE
+> Task :compiler:compileTestJava UP-TO-DATE
+> Task :compiler:processTestResources UP-TO-DATE
+> Task :compiler:testClasses UP-TO-DATE
+> Task :language:processResources
+> Task :language:classes
+> Task :language:jar
+> Task :model:processResources NO-SOURCE
+> Task :model:classes UP-TO-DATE
+> Task :model:jar
+> Task :modelica:processResources NO-SOURCE
+> Task :modelica:classes UP-TO-DATE
+> Task :modelica:jar
+> Task :util:processResources NO-SOURCE
+> Task :util:classes UP-TO-DATE
+> Task :util:jar
+
+> Task :compiler:verificationTest
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=40661 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+
+LiftCheckModelTest > verify(TestCase) > [1] lifting/LiftClockBlock_no_ext.crml PASSED
+
+LiftCheckModelTest > verify(TestCase) > [2] lifting/LiftOneAxis_no_ext.crml PASSED
+
+LiftCheckModelTest > verify(TestCase) > [3] lifting/LiftTwoAxes_no_ext.crml PASSED
+
+LiftCheckModelTest > checkOverNoExt() PASSED
+
+VerificationETL > verify(TestCase) > [1] libraries/ETL_test/BecomesFalse.crml PASSED
+
+VerificationETL > verify(TestCase) > [2] libraries/ETL_test/BecomesFalseInside.crml PASSED
+
+VerificationETL > verify(TestCase) > [3] libraries/ETL_test/BecomesTrue.crml PASSED
+
+VerificationETL > verify(TestCase) > [4] libraries/ETL_test/BecomesTrueInside.crml PASSED
+
+VerificationETL > verify(TestCase) > [5] libraries/ETL_test/CheckOver.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [6] libraries/ETL_test/CountInside.crml PASSED
+
+VerificationETL > verify(TestCase) > [7] libraries/ETL_test/DecideOver.crml PASSED
+
+VerificationETL > verify(TestCase) > [8] libraries/ETL_test/EvaluateOver.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [9] libraries/ETL_test/Implies.crml PASSED
+
+VerificationETL > verify(TestCase) > [10] libraries/ETL_test/Inside.crml PASSED
+
+VerificationETL > verify(TestCase) > [11] libraries/ETL_test/TemplateOr.crml PASSED
+
+VerificationETL > verify(TestCase) > [12] libraries/ETL_test/TemplateXor.crml PASSED
+
+VerificationETL > verify(TestCase) > [13] libraries/ETL_test/BecomesFalseInside_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [14] libraries/ETL_test/BecomesFalse_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [15] libraries/ETL_test/BecomesTrueInside_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [16] libraries/ETL_test/BecomesTrue_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [17] libraries/ETL_test/CheckOver_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [18] libraries/ETL_test/CountInside_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [19] libraries/ETL_test/CteFalse_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [20] libraries/ETL_test/CteTrue_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [21] libraries/ETL_test/DecideOver_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [22] libraries/ETL_test/EvaluateOver_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [23] libraries/ETL_test/Id_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [24] libraries/ETL_test/Implies_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [25] libraries/ETL_test/Increasing1_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationETL > verify(TestCase) > [26] libraries/ETL_test/Increasing2_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationETL > verify(TestCase) > [27] libraries/ETL_test/Inside_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [28] libraries/ETL_test/TemplateOr_no_ext.crml PASSED
+
+VerificationETL > verify(TestCase) > [29] libraries/ETL_test/TemplateXor_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationETL > verify(TestCase) > [30] libraries/ETL_test/Varying1_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationETL > verify(TestCase) > [31] libraries/ETL_test/Varying2_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationFORML > verify(TestCase) > [1] libraries/FORML_test/AfterBefore.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationFORML > verify(TestCase) > [2] libraries/FORML_test/AfterFor.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationFORML > verify(TestCase) > [3] libraries/FORML_test/AfterUntil.crml SKIPPED
+
+VerificationFORML > verify(TestCase) > [4] libraries/FORML_test/CheckAtEnd.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationFORML > verify(TestCase) > [5] libraries/FORML_test/EnsureAtEnd.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationFORML > verify(TestCase) > [6] libraries/FORML_test/FromBefore.crml SKIPPED
+
+VerificationFORML > verify(TestCase) > [7] libraries/FORML_test/FromUntil.crml SKIPPED
+
+VerificationFORML > verify(TestCase) > [8] libraries/FORML_test/AfterBefore_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:120
+
+VerificationFORML > verify(TestCase) > [9] libraries/FORML_test/AfterFor_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationFORML > verify(TestCase) > [10] libraries/FORML_test/AfterUntil_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:120
+
+VerificationFORML > verify(TestCase) > [11] libraries/FORML_test/CheckAtEnd_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationFORML > verify(TestCase) > [12] libraries/FORML_test/FromBefore_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:120
+
+VerificationFORML > verify(TestCase) > [13] libraries/FORML_test/FromUntil_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:138
+
+VerificationSpecDoc > verify(TestCase) > [1] spec-doc-examples/BooleanAccumulation.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [2] spec-doc-examples/BooleanAtEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [3] spec-doc-examples/BooleanConjunction.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [4] spec-doc-examples/BooleanConjunctionWithEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [5] spec-doc-examples/BooleanConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [6] spec-doc-examples/BooleanDisjunction.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [7] spec-doc-examples/BooleanDisjunctionWithEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [8] spec-doc-examples/BooleanDuration.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [9] spec-doc-examples/BooleanEquality.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [10] spec-doc-examples/BooleanFilter.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [11] spec-doc-examples/BooleanIfThenElse.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [12] spec-doc-examples/BooleanIntegration.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [13] spec-doc-examples/BooleanNegation.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [14] spec-doc-examples/BooleanOperatorsExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [15] spec-doc-examples/CategoryAssociation.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [16] spec-doc-examples/CategoryAssociationExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [17] spec-doc-examples/CategoryConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [18] spec-doc-examples/ClockBoundedProjection.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [19] spec-doc-examples/ClockConjunctionOfClockAndEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [20] spec-doc-examples/ClockConjunctionOfClocks.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [21] spec-doc-examples/ClockConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [22] spec-doc-examples/ClockCurrentTick.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [23] spec-doc-examples/ClockDelay.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [24] spec-doc-examples/ClockDisjunctionOfClockAndEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [25] spec-doc-examples/ClockDisjunctionOfClocks.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [26] spec-doc-examples/ClockDisjunctionOfEventAndClock.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [27] spec-doc-examples/ClockFilter.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [28] spec-doc-examples/ClockNumberOfTicks.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [29] spec-doc-examples/ClockProjection.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [30] spec-doc-examples/EventAfter.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [31] spec-doc-examples/EventBefore.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [32] spec-doc-examples/EventBoundedProjection.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [33] spec-doc-examples/EventConjunction.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [34] spec-doc-examples/EventConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [35] spec-doc-examples/EventDelay.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [36] spec-doc-examples/EventDisjunction.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [37] spec-doc-examples/EventElapsed.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [38] spec-doc-examples/EventElapsedPhysicalTime.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [39] spec-doc-examples/EventProjection.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [40] spec-doc-examples/EventStrictlyAfter.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [41] spec-doc-examples/EventStrictlyBefore.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [42] spec-doc-examples/IntegerAtEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [43] spec-doc-examples/IntegerBinaryAddition.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [44] spec-doc-examples/IntegerBinarySubstraction.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [45] spec-doc-examples/IntegerConstructors.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [46] spec-doc-examples/IntegerConstructorsExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [47] spec-doc-examples/IntegerDifferentFrom.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [48] spec-doc-examples/IntegerDivision.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [49] spec-doc-examples/IntegerEqualTo.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [50] spec-doc-examples/IntegerExponentiation.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [51] spec-doc-examples/IntegerGreaterThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [52] spec-doc-examples/IntegerIfThenElse.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [53] spec-doc-examples/IntegerLessThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [54] spec-doc-examples/IntegerModulo.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [55] spec-doc-examples/IntegerMultiplication.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [56] spec-doc-examples/IntegerOperatorsExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [57] spec-doc-examples/IntegerStrictlyGreaterThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [58] spec-doc-examples/IntegerStrictlyLessThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [59] spec-doc-examples/IntegerUnaryAddition.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [60] spec-doc-examples/IntegerUnarySubstraction.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [61] spec-doc-examples/OperatorExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [62] spec-doc-examples/OperatorExample2.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [63] spec-doc-examples/OperatorExample3.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [64] spec-doc-examples/OperatorExample4.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [65] spec-doc-examples/OperatorExample5.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [66] spec-doc-examples/OperatorExample6.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [67] spec-doc-examples/PartialType.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [68] spec-doc-examples/PeriodClosingEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [69] spec-doc-examples/PeriodConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [70] spec-doc-examples/PeriodOpeningEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [71] spec-doc-examples/PeriodsConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [72] spec-doc-examples/PeriodsWhile.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [73] spec-doc-examples/ProbabilityConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [74] spec-doc-examples/ProbabilityEstimator.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [75] spec-doc-examples/ProbabilityExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [76] spec-doc-examples/ProbabilityVariance.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [77] spec-doc-examples/RealAcos.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [78] spec-doc-examples/RealAsin.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [79] spec-doc-examples/RealAtEvent.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [80] spec-doc-examples/RealBase10Logarithm.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [81] spec-doc-examples/RealBinaryAddition.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [82] spec-doc-examples/RealBinarySubstraction.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [83] spec-doc-examples/RealConstructors.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [84] spec-doc-examples/RealConstructorsExample1.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [85] spec-doc-examples/RealCosine.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [86] spec-doc-examples/RealDivision.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [87] spec-doc-examples/RealExp.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [88] spec-doc-examples/RealExponentiation.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [89] spec-doc-examples/RealGreaterThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [90] spec-doc-examples/RealIfThenElse.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [91] spec-doc-examples/RealLesserThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [92] spec-doc-examples/RealLogarithm.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [93] spec-doc-examples/RealMultiplication.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [94] spec-doc-examples/RealOperatorsExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [95] spec-doc-examples/RealSine.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [96] spec-doc-examples/RealStrictlyGreaterThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [97] spec-doc-examples/RealStrictlyLesserThan.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [98] spec-doc-examples/RealUnaryAddition.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [99] spec-doc-examples/RealUnarySubstraction.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [100] spec-doc-examples/SetCard.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [101] spec-doc-examples/SetConstructors.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [102] spec-doc-examples/SetFilter.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [103] spec-doc-examples/SetFlattening.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [104] spec-doc-examples/SetOperatorsExample1.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [105] spec-doc-examples/SetOperatorsExample2.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [106] spec-doc-examples/SetOperatorsExample3.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [107] spec-doc-examples/SetOperatorsExample4.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [108] spec-doc-examples/SetOperatorsExample5.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [109] spec-doc-examples/SetOperatorsExample6.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [110] spec-doc-examples/SetOperatorsExample7.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [111] spec-doc-examples/SetOperatorsExample8.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [112] spec-doc-examples/SetOperatorsExample9.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [113] spec-doc-examples/SetUnionOfAnElementWithASet.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [114] spec-doc-examples/SetUnionOfTwoSets.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [115] spec-doc-examples/StringConcatenation.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [116] spec-doc-examples/StringConcatenationExample1.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [117] spec-doc-examples/StringConcatenationExample2.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [118] spec-doc-examples/StringConstructors.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [119] spec-doc-examples/StringConstructorsExample1.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [120] spec-doc-examples/TemplateExample1.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:133
+
+VerificationSpecDoc > verify(TestCase) > [121] spec-doc-examples/BooleanAccumulation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [122] spec-doc-examples/BooleanAtEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [123] spec-doc-examples/BooleanConjunctionWithEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [124] spec-doc-examples/BooleanConjunction_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [125] spec-doc-examples/BooleanConstructors_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [126] spec-doc-examples/BooleanDisjunctionWithEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [127] spec-doc-examples/BooleanDisjunction_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [128] spec-doc-examples/BooleanDuration_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [129] spec-doc-examples/BooleanEquality_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [130] spec-doc-examples/BooleanFilter_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [131] spec-doc-examples/BooleanIfThenElse_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [132] spec-doc-examples/BooleanIntegration_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [133] spec-doc-examples/BooleanNegation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [134] spec-doc-examples/ClockConstructors_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [135] spec-doc-examples/ClockCurrentTick_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:140
+
+VerificationSpecDoc > verify(TestCase) > [136] spec-doc-examples/ClockFilter_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [137] spec-doc-examples/ClockNumberOfTicks_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [138] spec-doc-examples/EventElapsedPhysicalTime_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [139] spec-doc-examples/EventElapsed_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [140] spec-doc-examples/IntegerBinaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [141] spec-doc-examples/IntegerUnaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [142] spec-doc-examples/PeriodClosingEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [143] spec-doc-examples/PeriodOpeningEvent_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:111
+
+VerificationSpecDoc > verify(TestCase) > [144] spec-doc-examples/RealBinaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [145] spec-doc-examples/RealMultiplication_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [146] spec-doc-examples/RealUnaryAddition_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [147] spec-doc-examples/SetCard_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:84
+
+VerificationSpecDoc > verify(TestCase) > [148] spec-doc-examples/SetOperatorsExample7_no_ext.crml FAILED
+    org.opentest4j.AssertionFailedError at MonitorTest.java:100
+
+VerificationSpecDoc > verify(TestCase) > [149] spec-doc-examples/StringConcatenation_no_ext.crml PASSED
+
+VerificationSpecDoc > verify(TestCase) > [150] spec-doc-examples/TemplateExample1_no_ext.crml PASSED
+
+ComparisonTest > aPlainBooleanIsReadAsBoolean4() PASSED
+
+ComparisonTest > trajectoriesAreInterpolated() PASSED
+
+ComparisonTest > pulsesAreCountedAgainstATickCounter() PASSED
+
+ComparisonTest > stepsIgnoreSamplingAndEventDuplicates() PASSED
+
+ComparisonTest > stepsAtDifferentInstantsDiffer() PASSED
+
+203 tests completed, 97 failed, 3 skipped
+There were failing tests. See the report at: file:///tmp/claude-0/s/425408277887/scratchpad/crml-fix/submodules/compiler/build/reports/tests/verificationTest/index.html
+
+BUILD SUCCESSFUL in 2m 56s
+23 actionable tasks: 6 executed, 17 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.1.0/userguide/configuration_cache_enabling.html
